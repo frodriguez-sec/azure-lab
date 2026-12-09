@@ -8,7 +8,7 @@ Each folder is one piece that can be planned and applied on its own.
 
 | Folder | What it creates |
 |---|---|
-| `monitoring/` | Connects Datadog to the Azure subscription, read-only, with no stored secret |
+| `monitoring/` | Connects Datadog to the Azure subscription, read-only, with no stored secret, and alerts when logs stop arriving in Sentinel |
 | `docs/decisions/` | One short page per decision: what was chosen, why, and how it is checked |
 
 ## What `monitoring/` builds
