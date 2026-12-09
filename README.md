@@ -9,6 +9,24 @@ Each folder is one piece that can be planned and applied on its own.
 | Folder | What it creates |
 |---|---|
 | `monitoring/` | Connects Datadog to the Azure subscription, read-only, with no stored secret |
+| `docs/decisions/` | One short page per decision: what was chosen, why, and how it is checked |
+
+## What `monitoring/` builds
+
+```mermaid
+flowchart LR
+    TF[Terraform] -->|creates| APP[App registration<br/>in Entra]
+    TF -->|creates| CRED[Federated credential<br/>no secret]
+    TF -->|assigns| ROLE[Monitoring Reader<br/>one subscription]
+    TF -->|registers| DD[Datadog integration]
+    CRED --- APP
+    ROLE --- APP
+    DD -->|short-lived token| APP
+    APP -->|read-only| AZ[Azure resources<br/>and metrics]
+```
+
+Every push is checked by a workflow that runs `terraform fmt` and `terraform validate`. It
+uses no credentials and cannot change anything.
 
 ## How changes are made
 
