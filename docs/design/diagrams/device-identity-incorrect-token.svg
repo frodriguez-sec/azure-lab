@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 630" width="1400" height="630" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Sequence diagram: a sender with no access token or an incorrect token</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="690" y="40" width="660" height="344" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="704" y="62" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">AZURE PRIVATE NETWORK</text>
+<line x1="300" y1="120" x2="300" y2="354" stroke="#7b8794" stroke-width="1.2"/>
+<rect x="215" y="72" width="170" height="48" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="300" y="102" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Sender</text>
+<line x1="800" y1="120" x2="800" y2="354" stroke="#7b8794" stroke-width="1.2"/>
+<rect x="715" y="72" width="170" height="48" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="800" y="102" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Container Apps</text>
+<line x1="1160" y1="120" x2="1160" y2="354" stroke="#7b8794" stroke-width="1.2"/>
+<rect x="1075" y="72" width="170" height="48" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="1160" y="102" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Ingest service</text>
+<path d="M300,170 L800,170" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="550.0" cy="170" r="12" fill="#1f2933"/>
+<text x="550.0" y="174.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="791" y="212" width="18" height="32" fill="#ffffff" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="834" cy="228" r="12" fill="#1f2933"/>
+<text x="834" y="232.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<path d="M800,286 L300,286" fill="none" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<circle cx="550.0" cy="286" r="12" fill="#1f2933"/>
+<text x="550.0" y="290.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="40" y="424" width="880" height="140" fill="#ffffff" stroke="#1f2933" stroke-width="1.2"/>
+<rect x="40" y="424" width="880" height="28" fill="#eef0f2" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="96" y1="424" x2="96" y2="564" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="443" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">NO.</text>
+<text x="108" y="443" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">WHAT OCCURS</text>
+<line x1="40" y1="452" x2="920" y2="452" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="471" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">1</text>
+<text x="108" y="471" font-size="13" fill="#1f2933" text-anchor="start">A sender sends reports with no access token, or with an incorrect token.</text>
+<line x1="40" y1="480" x2="920" y2="480" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="499" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">2</text>
+<text x="108" y="499" font-size="13" fill="#1f2933" text-anchor="start">Container Apps examines the token. One result is not correct.</text>
+<line x1="40" y1="508" x2="920" y2="508" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="527" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">3</text>
+<text x="108" y="527" font-size="13" fill="#1f2933" text-anchor="start">Container Apps does not accept the reports. It sends error 401 to the sender.</text>
+<line x1="40" y1="536" x2="920" y2="536" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="555" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start"></text>
+<text x="108" y="555" font-size="13" fill="#1f2933" text-anchor="start">The ingest service receives nothing.</text>
+<text x="40" y="600" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">KEY</text>
+<path d="M88,595 L114,595" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="122" y="600" font-size="12.5" fill="#1f2933" text-anchor="start">Request</text>
+<path d="M200.3,595 L226.3,595" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="234.3" y="600" font-size="12.5" fill="#1f2933" text-anchor="start">Response</text>
+<line x1="319.5" y1="595" x2="345.5" y2="595" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="353.5" y="600" font-size="12.5" fill="#1f2933" text-anchor="start">Trust boundary</text>
+<rect x="960" y="424" width="400" height="136" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="972" y="448" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Receiver identity: incorrect token</text>
+<line x1="960" y1="460" x2="1360" y2="460" stroke="#1f2933" stroke-width="1"/>
+<rect x="960" y="460" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="476" font-size="10" fill="#52606d" text-anchor="start">STATUS</text>
+<text x="970" y="497" font-size="14" font-weight="700" fill="#b03a2e" text-anchor="start">PLANNED. NOT MADE.</text>
+<rect x="1160" y="460" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="476" font-size="10" fill="#52606d" text-anchor="start">NOTATION</text>
+<text x="1170" y="497" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">UML sequence diagram</text>
+<rect x="960" y="510" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="526" font-size="10" fill="#52606d" text-anchor="start">DATE</text>
+<text x="970" y="547" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">2026-12-09</text>
+<rect x="1160" y="510" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="526" font-size="10" fill="#52606d" text-anchor="start">REVISION</text>
+<text x="1170" y="547" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">A</text>
+</svg>

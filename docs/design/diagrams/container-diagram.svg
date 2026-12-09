@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 870" width="1400" height="870" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Container diagram of the sensors platform</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="340" y="50" width="1020" height="500" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="354" y="72" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">AZURE PRIVATE NETWORK</text>
+<rect x="40" y="90" width="220" height="110" rx="3" fill="#eef0f2" stroke="#7b8794" stroke-width="1.5"/>
+<text x="150.0" y="116" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Receiver</text>
+<text x="150.0" y="135" font-size="11.5" fill="#52606d" text-anchor="middle">[External system]</text>
+<text x="150.0" y="158" font-size="13" fill="#1f2933" text-anchor="middle">Sender software and a TPM.</text>
+<text x="150.0" y="175" font-size="13" fill="#1f2933" text-anchor="middle">Sends position reports.</text>
+<rect x="40" y="270" width="220" height="90" rx="3" fill="#eef0f2" stroke="#7b8794" stroke-width="1.5"/>
+<text x="150.0" y="296" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Entra ID</text>
+<text x="150.0" y="315" font-size="11.5" fill="#52606d" text-anchor="middle">[External system]</text>
+<text x="150.0" y="338" font-size="13" fill="#1f2933" text-anchor="middle">Gives access tokens.</text>
+<rect x="40" y="430" width="220" height="110" rx="3" fill="#eef0f2" stroke="#7b8794" stroke-width="1.5"/>
+<text x="150.0" y="456" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Viewer</text>
+<text x="150.0" y="475" font-size="11.5" fill="#52606d" text-anchor="middle">[Person or external system]</text>
+<text x="150.0" y="498" font-size="13" fill="#1f2933" text-anchor="middle">Sends a request for</text>
+<text x="150.0" y="515" font-size="13" fill="#1f2933" text-anchor="middle">the latest positions.</text>
+<rect x="380" y="230" width="230" height="150" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="495.0" y="256" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Ingest service</text>
+<text x="495.0" y="275" font-size="11.5" fill="#52606d" text-anchor="middle">[Container]</text>
+<text x="495.0" y="289" font-size="11.5" fill="#52606d" text-anchor="middle">Python, FastAPI, on Container Apps</text>
+<text x="495.0" y="312" font-size="13" fill="#1f2933" text-anchor="middle">Examines reports. Puts them</text>
+<text x="495.0" y="329" font-size="13" fill="#1f2933" text-anchor="middle">in the queue. Gives the</text>
+<text x="495.0" y="346" font-size="13" fill="#1f2933" text-anchor="middle">latest positions.</text>
+<rect x="720" y="100" width="210" height="110" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="825.0" y="126" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Queue</text>
+<text x="825.0" y="145" font-size="11.5" fill="#52606d" text-anchor="middle">[Container]</text>
+<text x="825.0" y="159" font-size="11.5" fill="#52606d" text-anchor="middle">Redis, on Container Apps</text>
+<text x="825.0" y="182" font-size="13" fill="#1f2933" text-anchor="middle">Keeps batches until the</text>
+<text x="825.0" y="199" font-size="13" fill="#1f2933" text-anchor="middle">worker gets them.</text>
+<rect x="1050" y="100" width="210" height="110" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="1155.0" y="126" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Worker</text>
+<text x="1155.0" y="145" font-size="11.5" fill="#52606d" text-anchor="middle">[Container]</text>
+<text x="1155.0" y="159" font-size="11.5" fill="#52606d" text-anchor="middle">Python, on Container Apps</text>
+<text x="1155.0" y="182" font-size="13" fill="#1f2933" text-anchor="middle">Writes batches to</text>
+<text x="1155.0" y="199" font-size="13" fill="#1f2933" text-anchor="middle">the database.</text>
+<path d="M1040,382 v126 a115.0,12 0 0 0 230,0 v-126 a115.0,12 0 0 0 -230,0 a115.0,12 0 0 0 230,0" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="1155.0" y="418" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Database</text>
+<text x="1155.0" y="437" font-size="11.5" fill="#52606d" text-anchor="middle">[Container]</text>
+<text x="1155.0" y="451" font-size="11.5" fill="#52606d" text-anchor="middle">Azure Database for PostgreSQL</text>
+<text x="1155.0" y="474" font-size="13" fill="#1f2933" text-anchor="middle">Keeps all reports and the</text>
+<text x="1155.0" y="491" font-size="13" fill="#1f2933" text-anchor="middle">latest position of each object.</text>
+<path d="M150,200 L150,270" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="150" cy="235" r="12" fill="#1f2933"/>
+<text x="150" y="239.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<path d="M260,145 L310,145 L310,275 L380,275" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="310" cy="210" r="12" fill="#1f2933"/>
+<text x="310" y="214.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<path d="M260,485 L310,485 L310,335 L380,335" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="310" cy="410" r="12" fill="#1f2933"/>
+<text x="310" y="414.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<path d="M495,230 L495,155 L720,155" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="600" cy="155" r="12" fill="#1f2933"/>
+<text x="600" y="159.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M930,155 L1050,155" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="990" cy="155" r="12" fill="#1f2933"/>
+<text x="990" y="159.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<path d="M1155,210 L1155,372" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="1155" cy="290" r="12" fill="#1f2933"/>
+<text x="1155" y="294.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<path d="M495,380 L495,455 L1040,455" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="760" cy="455" r="12" fill="#1f2933"/>
+<text x="760" y="459.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<rect x="40" y="580" width="880" height="224" fill="#ffffff" stroke="#1f2933" stroke-width="1.2"/>
+<rect x="40" y="580" width="880" height="28" fill="#eef0f2" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="96" y1="580" x2="96" y2="804" stroke="#9aa5b1" stroke-width="0.8"/>
+<line x1="666" y1="580" x2="666" y2="804" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">NO.</text>
+<text x="108" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">WHAT OCCURS</text>
+<text x="678" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">HOW</text>
+<line x1="40" y1="608" x2="920" y2="608" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="627" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">1</text>
+<text x="108" y="627" font-size="13" fill="#1f2933" text-anchor="start">The receiver gets an access token from Entra ID.</text>
+<text x="678" y="627" font-size="13" fill="#1f2933" text-anchor="start">HTTPS/443</text>
+<line x1="40" y1="636" x2="920" y2="636" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="655" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">2</text>
+<text x="108" y="655" font-size="13" fill="#1f2933" text-anchor="start">The receiver sends reports to the ingest service.</text>
+<text x="678" y="655" font-size="13" fill="#1f2933" text-anchor="start">HTTPS/443 + access token</text>
+<line x1="40" y1="664" x2="920" y2="664" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="683" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">3</text>
+<text x="108" y="683" font-size="13" fill="#1f2933" text-anchor="start">The viewer sends a request for the latest positions.</text>
+<text x="678" y="683" font-size="13" fill="#1f2933" text-anchor="start">HTTPS/443 + access token</text>
+<line x1="40" y1="692" x2="920" y2="692" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="711" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">4</text>
+<text x="108" y="711" font-size="13" fill="#1f2933" text-anchor="start">The ingest service puts batches in the queue.</text>
+<text x="678" y="711" font-size="13" fill="#1f2933" text-anchor="start">Redis, TCP/6379</text>
+<line x1="40" y1="720" x2="920" y2="720" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="739" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">5</text>
+<text x="108" y="739" font-size="13" fill="#1f2933" text-anchor="start">The worker gets batches from the queue.</text>
+<text x="678" y="739" font-size="13" fill="#1f2933" text-anchor="start">Redis, TCP/6379</text>
+<line x1="40" y1="748" x2="920" y2="748" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="767" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">6</text>
+<text x="108" y="767" font-size="13" fill="#1f2933" text-anchor="start">The worker writes rows to the database.</text>
+<text x="678" y="767" font-size="13" fill="#1f2933" text-anchor="start">PostgreSQL with TLS, TCP/5432</text>
+<line x1="40" y1="776" x2="920" y2="776" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="795" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">7</text>
+<text x="108" y="795" font-size="13" fill="#1f2933" text-anchor="start">The ingest service reads the latest positions.</text>
+<text x="678" y="795" font-size="13" fill="#1f2933" text-anchor="start">PostgreSQL with TLS, TCP/5432</text>
+<text x="40" y="840" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">KEY</text>
+<rect x="88" y="827" width="26" height="16" fill="#eef0f2" stroke="#7b8794"/>
+<text x="122" y="840" font-size="12.5" fill="#1f2933" text-anchor="start">External to the system</text>
+<rect x="303.8" y="827" width="26" height="16" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="337.8" y="840" font-size="12.5" fill="#1f2933" text-anchor="start">Part of the system</text>
+<line x1="492.0" y1="835" x2="518.0" y2="835" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="526.0" y="840" font-size="12.5" fill="#1f2933" text-anchor="start">Network boundary</text>
+<path d="M666.4,835 L692.4,835" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="700.4" y="840" font-size="12.5" fill="#1f2933" text-anchor="start">Connection, with a number</text>
+<rect x="960" y="580" width="400" height="136" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="972" y="604" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Sensors platform: container diagram</text>
+<line x1="960" y1="616" x2="1360" y2="616" stroke="#1f2933" stroke-width="1"/>
+<rect x="960" y="616" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="632" font-size="10" fill="#52606d" text-anchor="start">STATUS</text>
+<text x="970" y="653" font-size="14" font-weight="700" fill="#b03a2e" text-anchor="start">PLANNED. NOT MADE.</text>
+<rect x="1160" y="616" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="632" font-size="10" fill="#52606d" text-anchor="start">NOTATION</text>
+<text x="1170" y="653" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">C4 model, level 2</text>
+<rect x="960" y="666" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="682" font-size="10" fill="#52606d" text-anchor="start">DATE</text>
+<text x="970" y="703" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">2026-12-09</text>
+<rect x="1160" y="666" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="682" font-size="10" fill="#52606d" text-anchor="start">REVISION</text>
+<text x="1170" y="703" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">A</text>
+</svg>

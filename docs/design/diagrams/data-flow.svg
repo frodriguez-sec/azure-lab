@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1100" width="1400" height="1100" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Data flow diagram of the sensors platform with trust boundaries</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="270" y="170" width="310" height="250" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="284" y="192" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">TRUST BOUNDARY: RECEIVER</text>
+<rect x="640" y="50" width="720" height="490" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="654" y="72" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">TRUST BOUNDARY: AZURE PRIVATE NETWORK</text>
+<rect x="40" y="70" width="200" height="70" rx="3" fill="#eef0f2" stroke="#7b8794" stroke-width="1.5"/>
+<text x="140.0" y="98" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Entra ID</text>
+<text x="140.0" y="118" font-size="12.5" fill="#1f2933" text-anchor="middle">Gives access tokens.</text>
+<rect x="40" y="440" width="200" height="90" rx="3" fill="#eef0f2" stroke="#7b8794" stroke-width="1.5"/>
+<text x="140.0" y="468" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Viewer</text>
+<text x="140.0" y="488" font-size="12.5" fill="#1f2933" text-anchor="middle">Sends a request for</text>
+<text x="140.0" y="504" font-size="12.5" fill="#1f2933" text-anchor="middle">the latest positions.</text>
+<rect x="300" y="330" width="130" height="46" fill="#ffffff" stroke="none"/>
+<line x1="300" y1="330" x2="430" y2="330" stroke="#1f4e79" stroke-width="2"/>
+<line x1="300" y1="376" x2="430" y2="376" stroke="#1f4e79" stroke-width="2"/>
+<text x="365.0" y="350.0" font-size="13" fill="#1f2933" text-anchor="middle">TPM</text>
+<text x="365.0" y="366.0" font-size="13" fill="#1f2933" text-anchor="middle">private key</text>
+<circle cx="500" cy="260" r="46" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="500" y="265" font-size="13" fill="#1f2933" text-anchor="middle">Sender</text>
+<circle cx="730" cy="260" r="54" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="730" y="249" font-size="13" fill="#1f2933" text-anchor="middle">Container</text>
+<text x="730" y="265" font-size="13" fill="#1f2933" text-anchor="middle">Apps</text>
+<text x="730" y="281" font-size="13" fill="#1f2933" text-anchor="middle">token check</text>
+<circle cx="930" cy="260" r="48" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="930" y="257" font-size="13" fill="#1f2933" text-anchor="middle">Ingest</text>
+<text x="930" y="273" font-size="13" fill="#1f2933" text-anchor="middle">service</text>
+<rect x="1040" y="119" width="130" height="46" fill="#ffffff" stroke="none"/>
+<line x1="1040" y1="119" x2="1170" y2="119" stroke="#1f4e79" stroke-width="2"/>
+<line x1="1040" y1="165" x2="1170" y2="165" stroke="#1f4e79" stroke-width="2"/>
+<text x="1105.0" y="139.0" font-size="13" fill="#1f2933" text-anchor="middle">Redis</text>
+<text x="1105.0" y="155.0" font-size="13" fill="#1f2933" text-anchor="middle">queue</text>
+<circle cx="1270" cy="142" r="42" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="1270" y="147" font-size="13" fill="#1f2933" text-anchor="middle">Worker</text>
+<rect x="1170" y="379" width="150" height="46" fill="#ffffff" stroke="none"/>
+<line x1="1170" y1="379" x2="1320" y2="379" stroke="#1f4e79" stroke-width="2"/>
+<line x1="1170" y1="425" x2="1320" y2="425" stroke="#1f4e79" stroke-width="2"/>
+<text x="1245.0" y="407.0" font-size="13" fill="#1f2933" text-anchor="middle">PostgreSQL</text>
+<path d="M430,353 L500,353 L500,306" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="500" cy="334" r="12" fill="#1f2933"/>
+<text x="500" y="338.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+<path d="M500,214 L500,105 L240,105" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="370" cy="105" r="12" fill="#1f2933"/>
+<text x="370" y="109.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+<path d="M140,140 L140,240 L459,240" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="140" cy="195" r="12" fill="#1f2933"/>
+<text x="140" y="199.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+<path d="M546,260 L676,260" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="610" cy="260" r="12" fill="#1f2933"/>
+<text x="610" y="264.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">D</text>
+<path d="M784,260 L882,260" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="833" cy="260" r="12" fill="#1f2933"/>
+<text x="833" y="264.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">E</text>
+<path d="M930,212 L930,142 L1040,142" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="985" cy="142" r="12" fill="#1f2933"/>
+<text x="985" y="146.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">F</text>
+<path d="M1170,142 L1228,142" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="1199" cy="142" r="12" fill="#1f2933"/>
+<text x="1199" y="146.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">G</text>
+<path d="M1270,184 L1270,379" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="1270" cy="285" r="12" fill="#1f2933"/>
+<text x="1270" y="289.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">H</text>
+<path d="M240,465 L730,465 L730,314" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="400" cy="465" r="12" fill="#1f2933"/>
+<text x="400" y="469.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">I</text>
+<path d="M1170,402 L950,402 L950,304" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="1060" cy="402" r="12" fill="#1f2933"/>
+<text x="1060" y="406.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">J</text>
+<path d="M910,304 L910,505 L240,505" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="480" cy="505" r="12" fill="#1f2933"/>
+<text x="480" y="509.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">K</text>
+<rect x="40" y="580" width="1320" height="336" fill="#ffffff" stroke="#1f2933" stroke-width="1.2"/>
+<rect x="40" y="580" width="1320" height="28" fill="#eef0f2" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="100" y1="580" x2="100" y2="916" stroke="#9aa5b1" stroke-width="0.8"/>
+<line x1="520" y1="580" x2="520" y2="916" stroke="#9aa5b1" stroke-width="0.8"/>
+<line x1="630" y1="580" x2="630" y2="916" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">FLOW</text>
+<text x="112" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">DATA THAT MOVES</text>
+<text x="532" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">BOUNDARY</text>
+<text x="642" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">WHAT EXAMINES THE DATA</text>
+<line x1="40" y1="608" x2="1360" y2="608" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="627" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">A</text>
+<text x="112" y="627" font-size="13" fill="#1f2933" text-anchor="start">Signature</text>
+<text x="532" y="627" font-size="13" fill="#1f2933" text-anchor="start">No</text>
+<text x="642" y="627" font-size="13" fill="#1f2933" text-anchor="start"></text>
+<line x1="40" y1="636" x2="1360" y2="636" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="655" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">B</text>
+<text x="112" y="655" font-size="13" fill="#1f2933" text-anchor="start">Signed request for an access token</text>
+<text x="532" y="655" font-size="13" fill="#1f2933" text-anchor="start">Yes</text>
+<text x="642" y="655" font-size="13" fill="#1f2933" text-anchor="start">Entra ID compares the signature with the certificate of the receiver.</text>
+<line x1="40" y1="664" x2="1360" y2="664" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="683" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">C</text>
+<text x="112" y="683" font-size="13" fill="#1f2933" text-anchor="start">Access token</text>
+<text x="532" y="683" font-size="13" fill="#1f2933" text-anchor="start">Yes</text>
+<text x="642" y="683" font-size="13" fill="#1f2933" text-anchor="start">Entra ID signs the token. The token is correct for one hour.</text>
+<line x1="40" y1="692" x2="1360" y2="692" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="711" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">D</text>
+<text x="112" y="711" font-size="13" fill="#1f2933" text-anchor="start">Reports and access token</text>
+<text x="532" y="711" font-size="13" fill="#1f2933" text-anchor="start">Yes</text>
+<text x="642" y="711" font-size="13" fill="#1f2933" text-anchor="start">Container Apps examines the token.</text>
+<line x1="40" y1="720" x2="1360" y2="720" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="739" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">E</text>
+<text x="112" y="739" font-size="13" fill="#1f2933" text-anchor="start">Reports and requests that have a correct token</text>
+<text x="532" y="739" font-size="13" fill="#1f2933" text-anchor="start">No</text>
+<text x="642" y="739" font-size="13" fill="#1f2933" text-anchor="start"></text>
+<line x1="40" y1="748" x2="1360" y2="748" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="767" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">F</text>
+<text x="112" y="767" font-size="13" fill="#1f2933" text-anchor="start">Batches of reports</text>
+<text x="532" y="767" font-size="13" fill="#1f2933" text-anchor="start">No</text>
+<text x="642" y="767" font-size="13" fill="#1f2933" text-anchor="start"></text>
+<line x1="40" y1="776" x2="1360" y2="776" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="795" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">G</text>
+<text x="112" y="795" font-size="13" fill="#1f2933" text-anchor="start">Batches of reports</text>
+<text x="532" y="795" font-size="13" fill="#1f2933" text-anchor="start">No</text>
+<text x="642" y="795" font-size="13" fill="#1f2933" text-anchor="start"></text>
+<line x1="40" y1="804" x2="1360" y2="804" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="823" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">H</text>
+<text x="112" y="823" font-size="13" fill="#1f2933" text-anchor="start">Rows</text>
+<text x="532" y="823" font-size="13" fill="#1f2933" text-anchor="start">No</text>
+<text x="642" y="823" font-size="13" fill="#1f2933" text-anchor="start"></text>
+<line x1="40" y1="832" x2="1360" y2="832" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="851" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">I</text>
+<text x="112" y="851" font-size="13" fill="#1f2933" text-anchor="start">Request for the latest positions, and access token</text>
+<text x="532" y="851" font-size="13" fill="#1f2933" text-anchor="start">Yes</text>
+<text x="642" y="851" font-size="13" fill="#1f2933" text-anchor="start">Container Apps examines the token.</text>
+<line x1="40" y1="860" x2="1360" y2="860" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="879" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">J</text>
+<text x="112" y="879" font-size="13" fill="#1f2933" text-anchor="start">Latest position of each object</text>
+<text x="532" y="879" font-size="13" fill="#1f2933" text-anchor="start">No</text>
+<text x="642" y="879" font-size="13" fill="#1f2933" text-anchor="start"></text>
+<line x1="40" y1="888" x2="1360" y2="888" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="907" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">K</text>
+<text x="112" y="907" font-size="13" fill="#1f2933" text-anchor="start">Latest positions</text>
+<text x="532" y="907" font-size="13" fill="#1f2933" text-anchor="start">Yes</text>
+<text x="642" y="907" font-size="13" fill="#1f2933" text-anchor="start">Only a viewer with a correct token gets the response. TLS encrypts the response.</text>
+<text x="40" y="960" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">KEY</text>
+<rect x="88" y="947" width="26" height="16" fill="#eef0f2" stroke="#7b8794"/>
+<text x="122" y="960" font-size="12.5" fill="#1f2933" text-anchor="start">External to the system</text>
+<circle cx="316.8" cy="955" r="9" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="337.8" y="960" font-size="12.5" fill="#1f2933" text-anchor="start">Process</text>
+<line x1="416.1" y1="948" x2="442.1" y2="948" stroke="#1f4e79" stroke-width="2"/>
+<line x1="416.1" y1="962" x2="442.1" y2="962" stroke="#1f4e79" stroke-width="2"/>
+<text x="450.1" y="960" font-size="12.5" fill="#1f2933" text-anchor="start">Data store</text>
+<line x1="549.1" y1="955" x2="575.1" y2="955" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="583.1" y="960" font-size="12.5" fill="#1f2933" text-anchor="start">Trust boundary</text>
+<path d="M709.7,955 L735.7,955" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="743.7" y="960" font-size="12.5" fill="#1f2933" text-anchor="start">Data flow, with a letter</text>
+<rect x="960" y="944" width="400" height="136" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="972" y="968" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Sensors platform: data flow</text>
+<line x1="960" y1="980" x2="1360" y2="980" stroke="#1f2933" stroke-width="1"/>
+<rect x="960" y="980" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="996" font-size="10" fill="#52606d" text-anchor="start">STATUS</text>
+<text x="970" y="1017" font-size="14" font-weight="700" fill="#b03a2e" text-anchor="start">PLANNED. NOT MADE.</text>
+<rect x="1160" y="980" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="996" font-size="10" fill="#52606d" text-anchor="start">NOTATION</text>
+<text x="1170" y="1017" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Data flow diagram</text>
+<rect x="960" y="1030" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="1046" font-size="10" fill="#52606d" text-anchor="start">DATE</text>
+<text x="970" y="1067" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">2026-12-09</text>
+<rect x="1160" y="1030" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="1046" font-size="10" fill="#52606d" text-anchor="start">REVISION</text>
+<text x="1170" y="1067" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">A</text>
+</svg>

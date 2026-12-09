@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1032" width="1400" height="1032" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Sequence diagram: a receiver with a correct access token</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="60" y="40" width="450" height="634" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="74" y="62" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">RECEIVER</text>
+<rect x="890" y="40" width="460" height="634" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="904" y="62" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">AZURE PRIVATE NETWORK</text>
+<line x1="170" y1="120" x2="170" y2="644" stroke="#7b8794" stroke-width="1.2"/>
+<rect x="85" y="72" width="170" height="48" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="170" y="102" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">TPM</text>
+<line x1="400" y1="120" x2="400" y2="644" stroke="#7b8794" stroke-width="1.2"/>
+<rect x="315" y="72" width="170" height="48" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="400" y="102" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Sender</text>
+<line x1="700" y1="120" x2="700" y2="644" stroke="#7b8794" stroke-width="1.2"/>
+<rect x="615" y="72" width="170" height="48" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="700" y="102" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Entra ID</text>
+<line x1="1000" y1="120" x2="1000" y2="644" stroke="#7b8794" stroke-width="1.2"/>
+<rect x="915" y="72" width="170" height="48" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="1000" y="102" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Container Apps</text>
+<line x1="1240" y1="120" x2="1240" y2="644" stroke="#7b8794" stroke-width="1.2"/>
+<rect x="1155" y="72" width="170" height="48" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="1240" y="102" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Ingest service</text>
+<path d="M400,170 L170,170" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="285.0" cy="170" r="12" fill="#1f2933"/>
+<text x="285.0" y="174.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<path d="M170,228 L400,228" fill="none" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<circle cx="285.0" cy="228" r="12" fill="#1f2933"/>
+<text x="285.0" y="232.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<path d="M400,286 L700,286" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="550.0" cy="286" r="12" fill="#1f2933"/>
+<text x="550.0" y="290.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<path d="M700,344 L400,344" fill="none" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<circle cx="550.0" cy="344" r="12" fill="#1f2933"/>
+<text x="550.0" y="348.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M400,402 L1000,402" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="700.0" cy="402" r="12" fill="#1f2933"/>
+<text x="700.0" y="406.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="991" y="444" width="18" height="32" fill="#ffffff" stroke="#1f2933" stroke-width="1.6"/>
+<circle cx="1034" cy="460" r="12" fill="#1f2933"/>
+<text x="1034" y="464.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<path d="M1000,518 L1240,518" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="1120.0" cy="518" r="12" fill="#1f2933"/>
+<text x="1120.0" y="522.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<path d="M1240,576 L400,576" fill="none" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<circle cx="820.0" cy="576" r="12" fill="#1f2933"/>
+<text x="820.0" y="580.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<rect x="40" y="714" width="880" height="252" fill="#ffffff" stroke="#1f2933" stroke-width="1.2"/>
+<rect x="40" y="714" width="880" height="28" fill="#eef0f2" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="96" y1="714" x2="96" y2="966" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="733" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">NO.</text>
+<text x="108" y="733" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">WHAT OCCURS</text>
+<line x1="40" y1="742" x2="920" y2="742" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="761" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">1</text>
+<text x="108" y="761" font-size="13" fill="#1f2933" text-anchor="start">The sender tells the TPM to sign a request. The private key stays in the TPM.</text>
+<line x1="40" y1="770" x2="920" y2="770" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="789" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">2</text>
+<text x="108" y="789" font-size="13" fill="#1f2933" text-anchor="start">The TPM gives the signature to the sender.</text>
+<line x1="40" y1="798" x2="920" y2="798" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="817" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">3</text>
+<text x="108" y="817" font-size="13" fill="#1f2933" text-anchor="start">The sender sends the signed request to Entra ID. The request identifies the receiver.</text>
+<line x1="40" y1="826" x2="920" y2="826" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="845" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">4</text>
+<text x="108" y="845" font-size="13" fill="#1f2933" text-anchor="start">Entra ID gives an access token to the sender. The token is correct for one hour.</text>
+<line x1="40" y1="854" x2="920" y2="854" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="873" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">5</text>
+<text x="108" y="873" font-size="13" fill="#1f2933" text-anchor="start">The sender sends the reports and the access token to Container Apps.</text>
+<line x1="40" y1="882" x2="920" y2="882" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="901" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">6</text>
+<text x="108" y="901" font-size="13" fill="#1f2933" text-anchor="start">Container Apps examines the token. Signed by Entra ID? For this service? In its time limit?</text>
+<line x1="40" y1="910" x2="920" y2="910" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="929" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">7</text>
+<text x="108" y="929" font-size="13" fill="#1f2933" text-anchor="start">Container Apps gives the reports to the ingest service.</text>
+<line x1="40" y1="938" x2="920" y2="938" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="957" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">8</text>
+<text x="108" y="957" font-size="13" fill="#1f2933" text-anchor="start">The ingest service sends a response to the sender: it accepted the reports.</text>
+<text x="40" y="1002" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">KEY</text>
+<path d="M88,997 L114,997" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="122" y="1002" font-size="12.5" fill="#1f2933" text-anchor="start">Request</text>
+<path d="M200.3,997 L226.3,997" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="234.3" y="1002" font-size="12.5" fill="#1f2933" text-anchor="start">Response</text>
+<line x1="319.5" y1="997" x2="345.5" y2="997" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="353.5" y="1002" font-size="12.5" fill="#1f2933" text-anchor="start">Trust boundary</text>
+<rect x="960" y="714" width="400" height="136" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="972" y="738" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Receiver identity: correct token</text>
+<line x1="960" y1="750" x2="1360" y2="750" stroke="#1f2933" stroke-width="1"/>
+<rect x="960" y="750" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="766" font-size="10" fill="#52606d" text-anchor="start">STATUS</text>
+<text x="970" y="787" font-size="14" font-weight="700" fill="#b03a2e" text-anchor="start">PLANNED. NOT MADE.</text>
+<rect x="1160" y="750" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="766" font-size="10" fill="#52606d" text-anchor="start">NOTATION</text>
+<text x="1170" y="787" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">UML sequence diagram</text>
+<rect x="960" y="800" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="816" font-size="10" fill="#52606d" text-anchor="start">DATE</text>
+<text x="970" y="837" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">2026-12-09</text>
+<rect x="1160" y="800" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="816" font-size="10" fill="#52606d" text-anchor="start">REVISION</text>
+<text x="1170" y="837" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">A</text>
+</svg>

@@ -13,3 +13,9 @@ crash.*.log
 
 # Saved plans can contain the keys passed in as variables.
 *.tfplan
+
+# Python working files.
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
