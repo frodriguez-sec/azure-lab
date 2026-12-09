@@ -1,0 +1,15 @@
+# Terraform working files and state. State can hold sensitive values; it never goes in git.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Real values for this environment stay on this machine.
+*.tfvars
+!*.tfvars.example
+
+.DS_Store
+
+# Saved plans can contain the keys passed in as variables.
+*.tfplan
