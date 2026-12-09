@@ -38,7 +38,7 @@ Only the fields the service uses are read. Other keys in a report are ignored.
 | `app/worker.py` | Takes batches off the queue and writes them to the store. |
 | `app/settings.py` | Reads settings from the environment and picks memory or Redis and PostgreSQL. |
 | `simulator/simulate.py` | Sends invented reports at a set number per second and reports response times. |
-| `tests/` | `test_ingest.py` needs nothing installed. `test_services.py` runs against a real Redis and PostgreSQL and is skipped when they are not configured. |
+| `tests/` | `test_ingest.py` and `test_simulator.py` need nothing installed. `test_services.py` runs against a real Redis and PostgreSQL and is skipped when they are not configured. |
 
 ## Run it in memory
 
@@ -139,9 +139,16 @@ Every report the service accepted was stored. The service stayed fast while it r
 work: with nothing stopped and everything in memory, the same load gave a median of
 4.6 ms and a 99th percentile of 8.4 ms.
 
-This is one run on one machine, not a benchmark. The refused reports were lost, because
-this simulator does not send a report again after a `503`. A real sender would keep them
-and send them again.
+This is one run on one machine, not a benchmark. In this run the refused reports were
+lost, because the simulator did not send a report again after a `503`. A real sender
+keeps them and sends them again. The simulator can now do that:
+
+```
+python -m simulator.simulate --rate 5000 --duration 30 --resend
+```
+
+With `--resend`, a refused batch waits as long as the service asked, plus a random extra,
+and goes again. `not_delivered` in the output counts the reports it gave up on.
 
 ## What this is not yet
 

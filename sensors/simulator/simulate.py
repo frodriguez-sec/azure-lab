@@ -118,32 +118,46 @@ def percentile(sorted_values: list[float], fraction: float) -> float:
     return sorted_values[index]
 
 
-async def run(args: argparse.Namespace) -> dict:
+async def run(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None = None) -> dict:
     objects = [new_object(n, args.drone_share) for n in range(args.objects)]
     interval = args.batch / args.rate  # seconds between batches
     total_batches = int(args.duration / interval)
     latencies_ms: list[float] = []
-    counts = {"accepted": 0, "refused": 0, "failed": 0}
+    counts = {"accepted": 0, "refused": 0, "resent": 0, "not_delivered": 0, "failed": 0}
     aircraft = [o for o in objects if not o["is_drone"]]
     drones = [o for o in objects if o["is_drone"]]
 
     async def send(client: httpx.AsyncClient, path: str, body: dict, size: int) -> None:
-        started = time.perf_counter()
-        try:
-            response = await client.post(path, json=body)
-        except httpx.HTTPError:
-            counts["failed"] += size
-            return
-        latencies_ms.append((time.perf_counter() - started) * 1000)
-        if response.status_code == 202:
-            counts["accepted"] += size
-        elif response.status_code == 503:
+        give_up_at = time.perf_counter() + args.resend_for
+        while True:
+            started = time.perf_counter()
+            try:
+                response = await client.post(path, json=body)
+            except httpx.HTTPError:
+                counts["failed"] += size
+                return
+            latencies_ms.append((time.perf_counter() - started) * 1000)
+            if response.status_code == 202:
+                counts["accepted"] += size
+                return
+            if response.status_code != 503:
+                counts["failed"] += size
+                return
             counts["refused"] += size
-        else:
-            counts["failed"] += size
+            if not args.resend or time.perf_counter() >= give_up_at:
+                counts["not_delivered"] += size
+                return
+            # Wait as long as the service asked, plus a random extra, so that refused
+            # batches do not all come back at the same moment. The body is unchanged:
+            # the service stores a report once however many times it arrives.
+            wait = float(response.headers.get("Retry-After", "1"))
+            await asyncio.sleep(wait + random.uniform(0, wait))
+            counts["resent"] += size
 
     limits = httpx.Limits(max_connections=args.connections)
-    async with httpx.AsyncClient(base_url=args.url, limits=limits, timeout=10) as client:
+    async with httpx.AsyncClient(
+        base_url=args.url, limits=limits, timeout=10, transport=transport
+    ) as client:
         started = time.perf_counter()
         tasks = []
         for number in range(total_batches):
@@ -177,6 +191,8 @@ async def run(args: argparse.Namespace) -> dict:
         "messages_per_second_sent": round(sent / elapsed),
         "accepted": counts["accepted"],
         "refused_queue_full": counts["refused"],
+        "resent": counts["resent"],
+        "not_delivered": counts["not_delivered"],
         "failed": counts["failed"],
         "response_ms_median": round(percentile(latencies_ms, 0.50), 1),
         "response_ms_p95": round(percentile(latencies_ms, 0.95), 1),
@@ -194,6 +210,12 @@ def main() -> None:
     parser.add_argument("--objects", type=int, default=2000, help="objects in the sky")
     parser.add_argument("--drone-share", type=float, default=0.3)
     parser.add_argument("--connections", type=int, default=50)
+    parser.add_argument(
+        "--resend", action="store_true", help="send a refused batch again after the wait"
+    )
+    parser.add_argument(
+        "--resend-for", type=float, default=60, help="seconds to keep trying one batch"
+    )
     args = parser.parse_args()
     print(json.dumps(asyncio.run(run(args)), indent=2))
 

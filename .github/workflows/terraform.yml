@@ -3,10 +3,17 @@ name: terraform
 # Checks every change without touching Azure or Datadog. No credentials are used:
 # formatting and validation need only the code and the provider schemas.
 
+# Runs only when its own folder or this file changes.
 on:
   push:
     branches: [main]
+    paths:
+      - "monitoring/**"
+      - ".github/workflows/terraform.yml"
   pull_request:
+    paths:
+      - "monitoring/**"
+      - ".github/workflows/terraform.yml"
 
 permissions:
   contents: read

@@ -4,10 +4,17 @@ name: "Sensors: lint and test"
 # PostgreSQL. Both run as throwaway containers inside the job. No credentials are used and
 # nothing is deployed.
 
+# Runs only when its own folder or this file changes.
 on:
   push:
     branches: [main]
+    paths:
+      - "sensors/**"
+      - ".github/workflows/sensors-lint-and-test.yml"
   pull_request:
+    paths:
+      - "sensors/**"
+      - ".github/workflows/sensors-lint-and-test.yml"
 
 permissions:
   contents: read
