@@ -39,4 +39,8 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        # Ctrl-C. A batch in progress was not confirmed, so the queue gives it out again.
+        print("worker stopped")

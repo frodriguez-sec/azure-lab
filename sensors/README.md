@@ -110,6 +110,39 @@ Then send more than it can store. The service should keep answering quickly, acc
 the store can keep up with, and answer `503` for the rest. `refused_queue_full` in the
 simulator's output is the count of reports turned away.
 
+## Measured: the worker stopped under load
+
+One run on one Mac, 9 December 2026, with Redis and PostgreSQL on the same machine. The
+simulator sent 5,000 invented reports a second for 30 seconds. The worker was stopped
+about 10 seconds in and started again after the simulator finished. The queue limit was
+200 batches, which is 20,000 reports.
+
+| Moment | What happened |
+|---|---|
+| Worker stopped | The service kept accepting reports. They waited in Redis. |
+| Queue full | The service answered `503` for the next 31,100 reports. |
+| Simulator finished | 118,900 accepted. 98,900 stored. 20,000 waiting in the queue. |
+| Worker started again | Stored rose to 118,900. The queue emptied. |
+
+| Number | Value |
+|---|---|
+| Reports sent | 150,000 |
+| Accepted | 118,900 |
+| Refused with `503` | 31,100 |
+| Failed | 0 |
+| Stored after the worker came back | 118,900 |
+| Response time, median | 5.3 ms |
+| Response time, 95th percentile | 7.4 ms |
+| Response time, 99th percentile | 9.3 ms |
+
+Every report the service accepted was stored. The service stayed fast while it refused
+work: with nothing stopped and everything in memory, the same load gave a median of
+4.6 ms and a 99th percentile of 8.4 ms.
+
+This is one run on one machine, not a benchmark. The refused reports were lost, because
+this simulator does not send a report again after a `503`. A real sender would keep them
+and send them again.
+
 ## What this is not yet
 
 - It runs on one machine. Nothing is deployed to Azure.
