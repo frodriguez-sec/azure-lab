@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Block diagram of what exists today in the azure-lab repository</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="30" y="50" width="1340" height="230" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="44" y="72" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">APPLIED IN AZURE AND DATADOG</text>
+<rect x="30" y="320" width="1340" height="240" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="44" y="342" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">TESTED ON ONE COMPUTER, AND ON EACH PUSH</text>
+<rect x="60" y="120" width="200" height="110" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="160.0" y="146" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Terraform</text>
+<text x="160.0" y="165" font-size="11.5" fill="#52606d" text-anchor="middle">[Code in monitoring/]</text>
+<text x="160.0" y="188" font-size="13" fill="#1f2933" text-anchor="middle">Makes the parts</text>
+<text x="160.0" y="205" font-size="13" fill="#1f2933" text-anchor="middle">in this row.</text>
+<rect x="350" y="120" width="220" height="110" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="460.0" y="146" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">App registration</text>
+<text x="460.0" y="165" font-size="11.5" fill="#52606d" text-anchor="middle">[Entra ID]</text>
+<text x="460.0" y="188" font-size="13" fill="#1f2933" text-anchor="middle">Federated credential.</text>
+<text x="460.0" y="205" font-size="13" fill="#1f2933" text-anchor="middle">No stored secret.</text>
+<rect x="670" y="120" width="220" height="110" rx="3" fill="#eef0f2" stroke="#7b8794" stroke-width="1.5"/>
+<text x="780.0" y="146" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Datadog</text>
+<text x="780.0" y="165" font-size="11.5" fill="#52606d" text-anchor="middle">[External service]</text>
+<text x="780.0" y="188" font-size="13" fill="#1f2933" text-anchor="middle">Sends an alert when</text>
+<text x="780.0" y="205" font-size="13" fill="#1f2933" text-anchor="middle">logs stop.</text>
+<rect x="990" y="120" width="220" height="110" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="1100.0" y="146" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Azure subscription</text>
+<text x="1100.0" y="165" font-size="11.5" fill="#52606d" text-anchor="middle">[Azure]</text>
+<text x="1100.0" y="188" font-size="13" fill="#1f2933" text-anchor="middle">Metrics.</text>
+<text x="1100.0" y="205" font-size="13" fill="#1f2933" text-anchor="middle">Read-only access.</text>
+<path d="M260,175 L350,175" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="305" cy="175" r="12" fill="#1f2933"/>
+<text x="305" y="179.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<path d="M670,175 L570,175" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="620" cy="175" r="12" fill="#1f2933"/>
+<text x="620" y="179.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<path d="M890,175 L990,175" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="940" cy="175" r="12" fill="#1f2933"/>
+<text x="940" y="179.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="60" y="395" width="190" height="110" rx="3" fill="#eef0f2" stroke="#7b8794" stroke-width="1.5"/>
+<text x="155.0" y="421" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Simulator</text>
+<text x="155.0" y="440" font-size="11.5" fill="#52606d" text-anchor="middle">[Test tool]</text>
+<text x="155.0" y="463" font-size="13" fill="#1f2933" text-anchor="middle">Sends invented</text>
+<text x="155.0" y="480" font-size="13" fill="#1f2933" text-anchor="middle">reports.</text>
+<rect x="330" y="395" width="210" height="110" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="435.0" y="421" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Ingest service</text>
+<text x="435.0" y="440" font-size="11.5" fill="#52606d" text-anchor="middle">[Python, FastAPI]</text>
+<text x="435.0" y="463" font-size="13" fill="#1f2933" text-anchor="middle">Examines reports.</text>
+<text x="435.0" y="480" font-size="13" fill="#1f2933" text-anchor="middle">Sends 503 when full.</text>
+<rect x="620" y="395" width="190" height="110" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="715.0" y="421" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Queue</text>
+<text x="715.0" y="440" font-size="11.5" fill="#52606d" text-anchor="middle">[Redis stream]</text>
+<text x="715.0" y="463" font-size="13" fill="#1f2933" text-anchor="middle">Keeps batches.</text>
+<text x="715.0" y="480" font-size="13" fill="#1f2933" text-anchor="middle">Has a limit.</text>
+<rect x="890" y="395" width="170" height="110" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="975.0" y="421" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Worker</text>
+<text x="975.0" y="440" font-size="11.5" fill="#52606d" text-anchor="middle">[Python]</text>
+<text x="975.0" y="463" font-size="13" fill="#1f2933" text-anchor="middle">Writes batches.</text>
+<path d="M1140,397 v111 a100.0,12 0 0 0 200,0 v-111 a100.0,12 0 0 0 -200,0 a100.0,12 0 0 0 200,0" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="1240.0" y="433" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Database</text>
+<text x="1240.0" y="452" font-size="11.5" fill="#52606d" text-anchor="middle">[PostgreSQL]</text>
+<text x="1240.0" y="475" font-size="13" fill="#1f2933" text-anchor="middle">Keeps each report</text>
+<text x="1240.0" y="492" font-size="13" fill="#1f2933" text-anchor="middle">one time.</text>
+<path d="M250,450 L330,450" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="290" cy="450" r="12" fill="#1f2933"/>
+<text x="290" y="454.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M540,450 L620,450" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="580" cy="450" r="12" fill="#1f2933"/>
+<text x="580" y="454.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<path d="M810,450 L890,450" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="850" cy="450" r="12" fill="#1f2933"/>
+<text x="850" y="454.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<path d="M1060,450 L1140,450" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="1100" cy="450" r="12" fill="#1f2933"/>
+<text x="1100" y="454.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<rect x="40" y="600" width="880" height="224" fill="#ffffff" stroke="#1f2933" stroke-width="1.2"/>
+<rect x="40" y="600" width="880" height="28" fill="#eef0f2" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="96" y1="600" x2="96" y2="824" stroke="#9aa5b1" stroke-width="0.8"/>
+<line x1="690" y1="600" x2="690" y2="824" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="619" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">NO.</text>
+<text x="108" y="619" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">WHAT OCCURS</text>
+<text x="702" y="619" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">WHERE TO LOOK</text>
+<line x1="40" y1="628" x2="920" y2="628" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="647" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">1</text>
+<text x="108" y="647" font-size="13" fill="#1f2933" text-anchor="start">Terraform makes the app registration, the role and the alert.</text>
+<text x="702" y="647" font-size="13" fill="#1f2933" text-anchor="start">monitoring/</text>
+<line x1="40" y1="656" x2="920" y2="656" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="675" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">2</text>
+<text x="108" y="675" font-size="13" fill="#1f2933" text-anchor="start">Datadog signs in as the app registration. No secret is stored.</text>
+<text x="702" y="675" font-size="13" fill="#1f2933" text-anchor="start">docs/decisions/0002</text>
+<line x1="40" y1="684" x2="920" y2="684" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="703" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">3</text>
+<text x="108" y="703" font-size="13" fill="#1f2933" text-anchor="start">Datadog reads metrics from one subscription. It can change nothing.</text>
+<text x="702" y="703" font-size="13" fill="#1f2933" text-anchor="start">docs/decisions/0001</text>
+<line x1="40" y1="712" x2="920" y2="712" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="731" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">4</text>
+<text x="108" y="731" font-size="13" fill="#1f2933" text-anchor="start">The simulator sends invented reports to the ingest service.</text>
+<text x="702" y="731" font-size="13" fill="#1f2933" text-anchor="start">sensors/simulator/</text>
+<line x1="40" y1="740" x2="920" y2="740" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="759" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">5</text>
+<text x="108" y="759" font-size="13" fill="#1f2933" text-anchor="start">The ingest service puts batches in the queue. It sends 503 when the queue is full.</text>
+<text x="702" y="759" font-size="13" fill="#1f2933" text-anchor="start">docs/decisions/0004</text>
+<line x1="40" y1="768" x2="920" y2="768" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="787" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">6</text>
+<text x="108" y="787" font-size="13" fill="#1f2933" text-anchor="start">The worker gets batches from the queue.</text>
+<text x="702" y="787" font-size="13" fill="#1f2933" text-anchor="start">sensors/app/worker.py</text>
+<line x1="40" y1="796" x2="920" y2="796" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="815" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">7</text>
+<text x="108" y="815" font-size="13" fill="#1f2933" text-anchor="start">The worker writes to the database. A report that comes two times is kept one time.</text>
+<text x="702" y="815" font-size="13" fill="#1f2933" text-anchor="start">docs/decisions/0005</text>
+<text x="40" y="866" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">KEY</text>
+<rect x="88" y="853" width="26" height="16" fill="#eef0f2" stroke="#7b8794"/>
+<text x="122" y="866" font-size="12.5" fill="#1f2933" text-anchor="start">External to the system</text>
+<rect x="303.8" y="853" width="26" height="16" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="337.8" y="866" font-size="12.5" fill="#1f2933" text-anchor="start">Part of the system</text>
+<line x1="492.0" y1="861" x2="518.0" y2="861" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="526.0" y="866" font-size="12.5" fill="#1f2933" text-anchor="start">Where the part operates</text>
+<path d="M714.7,861 L740.7,861" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="748.7" y="866" font-size="12.5" fill="#1f2933" text-anchor="start">Connection, with a number</text>
+<rect x="960" y="600" width="400" height="136" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="972" y="624" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Azure lab: what exists today</text>
+<line x1="960" y1="636" x2="1360" y2="636" stroke="#1f2933" stroke-width="1"/>
+<rect x="960" y="636" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="652" font-size="10" fill="#52606d" text-anchor="start">STATUS</text>
+<text x="970" y="673" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">MADE AND TESTED</text>
+<rect x="1160" y="636" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="652" font-size="10" fill="#52606d" text-anchor="start">NOTATION</text>
+<text x="1170" y="673" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Block diagram</text>
+<rect x="960" y="686" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="702" font-size="10" fill="#52606d" text-anchor="start">DATE</text>
+<text x="970" y="723" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">2026-12-09</text>
+<rect x="1160" y="686" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="702" font-size="10" fill="#52606d" text-anchor="start">REVISION</text>
+<text x="1170" y="723" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">A</text>
+</svg>

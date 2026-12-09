@@ -89,17 +89,17 @@ class Sheet:
             for j, (cx, t) in enumerate(zip(edges, row)):
                 self.text(cx + 12, yy + 19, t, 13, j == 0)
 
-    def title_block(self, x, y, title, notation, revision="A"):
+    def title_block(self, x, y, title, notation, revision="A", status="PLANNED. NOT MADE."):
         w = 400
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="136" fill="#ffffff" stroke="{INK}" stroke-width="1.4"/>')
         self.text(x + 12, y + 24, title, 15, True)
         self.add(f'<line x1="{x}" y1="{y+36}" x2="{x+w}" y2="{y+36}" stroke="{INK}" stroke-width="1"/>')
-        cells = [("STATUS", "PLANNED. NOT MADE."), ("NOTATION", notation), ("DATE", DATE), ("REVISION", revision)]
+        cells = [("STATUS", status), ("NOTATION", notation), ("DATE", DATE), ("REVISION", revision)]
         for i, (k, v) in enumerate(cells):
             cx, cy = x + (i % 2) * 200, y + 36 + (i // 2) * 50
             self.add(f'<rect x="{cx}" y="{cy}" width="200" height="50" fill="none" stroke="{INK}" stroke-width="1"/>')
             self.text(cx + 10, cy + 16, k, 10, fill=MID)
-            self.text(cx + 10, cy + 37, v, 14, True, RED if k == "STATUS" else INK)
+            self.text(cx + 10, cy + 37, v, 14, True, RED if k == "STATUS" and status.startswith("PLANNED") else INK)
 
     def key(self, x, y, items):
         """One row. A drawing must explain itself when a person sees it alone."""
@@ -307,9 +307,45 @@ def network():
     s.save("network-diagram.svg", "Network diagram of the sensors platform")
 
 
+def as_built():
+    """What exists today. The other sheets show planned work."""
+    s = Sheet(1400, 900)
+    s.boundary(30, 50, 1340, 230, "APPLIED IN AZURE AND DATADOG")
+    s.boundary(30, 320, 1340, 240, "TESTED ON ONE COMPUTER, AND ON EACH PUSH")
+    s.box(60, 120, 200, 110, "Terraform", ["[Code in monitoring/]"], ["Makes the parts", "in this row."])
+    s.box(350, 120, 220, 110, "App registration", ["[Entra ID]"], ["Federated credential.", "No stored secret."])
+    s.box(670, 120, 220, 110, "Datadog", ["[External service]"], ["Sends an alert when", "logs stop."], False)
+    s.box(990, 120, 220, 110, "Azure subscription", ["[Azure]"], ["Metrics.", "Read-only access."])
+    s.line([(260, 175), (350, 175)], 1, (305, 175))
+    s.line([(670, 175), (570, 175)], 2, (620, 175))
+    s.line([(890, 175), (990, 175)], 3, (940, 175))
+    s.box(60, 395, 190, 110, "Simulator", ["[Test tool]"], ["Sends invented", "reports."], False)
+    s.box(330, 395, 210, 110, "Ingest service", ["[Python, FastAPI]"], ["Examines reports.", "Sends 503 when full."])
+    s.box(620, 395, 190, 110, "Queue", ["[Redis stream]"], ["Keeps batches.", "Has a limit."])
+    s.box(890, 395, 170, 110, "Worker", ["[Python]"], ["Writes batches."])
+    s.cylinder(1140, 385, 200, 135, "Database", ["[PostgreSQL]"], ["Keeps each report", "one time."])
+    s.line([(250, 450), (330, 450)], 4, (290, 450))
+    s.line([(540, 450), (620, 450)], 5, (580, 450))
+    s.line([(810, 450), (890, 450)], 6, (850, 450))
+    s.line([(1060, 450), (1140, 450)], 7, (1100, 450))
+    s.table(40, 600, [56, 594, 230], ["NO.", "WHAT OCCURS", "WHERE TO LOOK"], [
+        ["1", "Terraform makes the app registration, the role and the alert.", "monitoring/"],
+        ["2", "Datadog signs in as the app registration. No secret is stored.", "docs/decisions/0002"],
+        ["3", "Datadog reads metrics from one subscription. It can change nothing.", "docs/decisions/0001"],
+        ["4", "The simulator sends invented reports to the ingest service.", "sensors/simulator/"],
+        ["5", "The ingest service puts batches in the queue. It sends 503 when the queue is full.", "docs/decisions/0004"],
+        ["6", "The worker gets batches from the queue.", "sensors/app/worker.py"],
+        ["7", "The worker writes to the database. A report that comes two times is kept one time.", "docs/decisions/0005"],
+    ])
+    s.key(40, 862, [("outside", "External to the system"), ("part", "Part of the system"), ("boundary", "Where the part operates"), ("request", "Connection, with a number")])
+    s.title_block(960, 600, "Azure lab: what exists today", "Block diagram", status="MADE AND TESTED")
+    s.save("as-built.svg", "Block diagram of what exists today in the azure-lab repository")
+
+
 if __name__ == "__main__":
     container_diagram()
     good_token()
     bad_token()
     data_flow()
     network()
+    as_built()

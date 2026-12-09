@@ -16,6 +16,7 @@ on:
       - "sensors/**"
       - ".github/workflows/sensors-lint-and-test.yml"
 
+# Each action is pinned to one commit. A version tag can be moved; a commit cannot.
 permissions:
   contents: read
 
@@ -43,14 +44,15 @@ jobs:
       REDIS_URL: redis://127.0.0.1:6379/0
       DATABASE_URL: postgresql://postgres@127.0.0.1:5432/postgres
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.13"
 
       - name: Install
-        run: pip install -r requirements.txt
+        # Exact versions only. pip stops if a downloaded file does not match its hash.
+        run: pip install --require-hashes -r requirements.txt
 
       - name: Lint
         run: ruff check .

@@ -38,6 +38,7 @@ Only the fields the service uses are read. Other keys in a report are ignored.
 | `app/worker.py` | Takes batches off the queue and writes them to the store. |
 | `app/settings.py` | Reads settings from the environment and picks memory or Redis and PostgreSQL. |
 | `simulator/simulate.py` | Sends invented reports at a set number per second and reports response times. |
+| `requirements.in`, `requirements.txt` | The packages the service needs, and the exact versions and file hashes that are installed. |
 | `tests/` | `test_ingest.py` and `test_simulator.py` need nothing installed. `test_services.py` runs against a real Redis and PostgreSQL and is skipped when they are not configured. |
 
 ## Run it in memory

@@ -1,0 +1,13 @@
+# Opens a pull request when a pinned action or a locked Python package has a newer
+# version. Nothing is changed until that pull request is read and merged.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /sensors
+    schedule:
+      interval: weekly
