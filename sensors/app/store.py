@@ -109,9 +109,21 @@ class MemoryStore:
 
 
 class PostgresStore:
-    def __init__(self, url: str, schema: str = "public") -> None:
+    def __init__(
+        self,
+        url: str,
+        schema: str = "public",
+        password=None,
+        create_tables: bool = True,
+    ) -> None:
         self._url = url
         self._schema = schema
+        # None: use the password in the address, if it has one.
+        # A function: asyncpg calls it for each new connection. In Azure that
+        # function returns a short-lived token (see entra.py).
+        self._password = password
+        # In Azure the setup job makes the tables, and this role may not.
+        self._create_tables = create_tables
         self._pool: asyncpg.Pool | None = None
 
     async def setup(self) -> None:
@@ -119,9 +131,14 @@ class PostgresStore:
         # opening a connection per request is slow and the database allows
         # only so many.
         self._pool = await asyncpg.create_pool(
-            self._url, min_size=1, max_size=5, server_settings={"search_path": self._schema}
+            self._url,
+            password=self._password,
+            min_size=1,
+            max_size=5,
+            server_settings={"search_path": self._schema},
         )
-        await self._pool.execute(CREATE_TABLES)
+        if self._create_tables:
+            await self._pool.execute(CREATE_TABLES)
 
     async def write(self, tracks: list[Track]) -> None:
         columns = [
@@ -157,3 +174,5 @@ class PostgresStore:
     async def close(self) -> None:
         if self._pool:
             await self._pool.close()
+        if hasattr(self._password, "close"):
+            await self._password.close()

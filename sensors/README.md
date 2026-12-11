@@ -37,9 +37,11 @@ Only the fields the service uses are read. Other keys in a report are ignored.
 | `app/store.py` | The store, in memory or in PostgreSQL. |
 | `app/worker.py` | Takes batches off the queue and writes them to the store. |
 | `app/settings.py` | Reads settings from the environment and picks memory or Redis and PostgreSQL. |
+| `app/entra.py` | Sign-in to PostgreSQL with a token from Entra ID, in place of a password. Used in Azure only. Not yet run there. |
+| `app/setup_database.py` | One-time database setup: makes the tables, gives the ingest service and the worker only the permissions each needs, reads them back, and fails if they differ from the design. |
 | `simulator/simulate.py` | Sends invented reports at a set number per second and reports response times. |
 | `requirements.in`, `requirements.txt` | The packages the service needs, and the exact versions and file hashes that are installed. |
-| `tests/` | `test_ingest.py` and `test_simulator.py` need nothing installed. `test_services.py` runs against a real Redis and PostgreSQL and is skipped when they are not configured. |
+| `tests/` | `test_ingest.py` and `test_simulator.py` need nothing installed. `test_services.py` runs against a real Redis and PostgreSQL and is skipped when they are not configured. `test_database_permissions.py` proves against a real PostgreSQL what each database role is refused. `test_sign_in.py` checks the token sign-in with a stand-in for Entra ID. |
 
 ## Run it in memory
 

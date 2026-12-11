@@ -1,1 +1,11 @@
 # The packages the service needs, as ranges. requirements.txt holds the exact versions.
+asyncpg>=0.32.0
+fastapi>=0.166.0
+httpx>=0.29.0
+pytest>=9.2.0
+redis>=7.4.1
+ruff>=0.17.6
+uvicorn>=0.56.0
+# Sign-in to PostgreSQL in Azure with a managed identity (app/entra.py).
+azure-identity>=1.19
+aiohttp>=3.10
