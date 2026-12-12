@@ -4,6 +4,12 @@ provider "azurerm" {
   subscription_id = var.subscription_id
 }
 
+# The second provider. Only Microsoft's firewall module uses it.
+provider "azapi" {
+  tenant_id       = var.tenant_id
+  subscription_id = var.subscription_id
+}
+
 resource "azurerm_resource_group" "this" {
   name     = "rg-${var.name_prefix}-lab"
   location = var.location

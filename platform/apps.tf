@@ -207,6 +207,9 @@ resource "azurerm_container_app" "api" {
     external_enabled = true
     target_port      = 8000
 
+    # HTTPS only. Written out so that it does not depend on the provider's default.
+    allow_insecure_connections = false
+
     ip_security_restriction {
       name             = "allowed-sender"
       action           = "Allow"

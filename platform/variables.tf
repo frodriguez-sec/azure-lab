@@ -56,6 +56,18 @@ variable "deploy_apps" {
   }
 }
 
+variable "deploy_firewall" {
+  description = "Make the outbound firewall and send the apps' traffic through it. It costs about $0.40 an hour, so it is off unless asked for."
+  type        = bool
+  default     = false
+}
+
+variable "registry_private" {
+  description = "Close the registry's public path and reach it through a private endpoint. Set true only after the image is built: the build uses the public path. Uses the Premium tier."
+  type        = bool
+  default     = false
+}
+
 variable "image_tag" {
   description = "Tag of the sensors image in the registry."
   type        = string
