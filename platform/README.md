@@ -205,25 +205,30 @@ and a daily cap on log data in `apps.tf`.
 ## Known limits
 
 This is a lab. These are the places where it is weaker than a production platform, and what
-production would do.
+production would do. Each has an issue that holds the plan.
 
-| Limit | What can go wrong | What production would do |
-|---|---|---|
-| Redis runs as a plain container with no disk | If it restarts, reports waiting in the queue are lost. The promise "every accepted report is stored" holds when the worker stops, not when Redis does | A managed queue that keeps its data, such as Azure Managed Redis with persistence, Service Bus or Event Hubs |
-| Outbound traffic is limited only while the firewall is on | With `deploy_firewall` off, a compromised container could send data anywhere | The firewall on at all times |
-| Ten Microsoft names are refused by the firewall | Microsoft's published list did not include them. Nothing visible failed in one hour. A longer session may show an effect | Find what each name is for, then allow it or keep refusing it for a stated reason |
-| The firewall can refuse to be deleted | On 12 December the first destroy stopped at the firewall with "AnotherOperationInProgress". A second destroy removed it. The firewall is the part that costs the most to leave on | Retry on that error, and check after every teardown that the resource group is gone |
-| The image must be built before the registry is closed | `az acr build` sends the code over the registry's public path | Build inside the network, from a pipeline runner there or a registry agent pool |
-| Refusal of plain HTTP is set but not tested | `allow_insecure_connections = false` is in `apps.tf`. No plain-HTTP request has been sent to see the result | One such request in each session |
-| The apps subnet has no network security group | Only the service's own address rule guards the door | Platform rules for Container Apps, then deny the rest |
-| The Redis image comes from Docker Hub by tag | The image behind a tag can change, and the firewall's allow-list has to include Docker Hub | Copy it into the registry and pin it by digest |
-| The door trusts an address | Anything behind that address is trusted | Each sender proves who it is. See the planned device identity design |
-| The setup identity stays database administrator | A standing privilege that is used once | Remove it after setup, or give the role to a group that is empty by default |
-| The setup identity owns the tables | The administrator cannot be removed while the server exists, and destroy needs a manual step | The setup job creates the tables as a group role |
-| No database audit log is collected | No record of who did what in the database | PostgreSQL audit logging sent to the log workspace |
-| State is a file on one computer | It holds identifiers in plain text, and a lost disk loses it. Two state backups were searched on 12 December and held no key, password or token. A complete state was not searched | Encrypted, locked state in Azure storage |
-| One region, no standby, default backups | An outage or a mistake means rebuilding | Zone-redundant database, tested restores |
-| The registry's public path is closed only while `registry_private` is on | With it off, sign-in is by Entra identity only, but the network path is open | The private endpoint on at all times |
+| Limit | What can go wrong | What production would do | Issue |
+|---|---|---|---|
+| Redis runs as a plain container with no disk | If it restarts, reports waiting in the queue are lost. The promise "every accepted report is stored" holds when the worker stops, not when Redis does | A managed queue that keeps its data, such as Azure Managed Redis with persistence, Service Bus or Event Hubs | [#11](https://github.com/frodriguez-sec/azure-lab/issues/11) |
+| Outbound traffic is limited only while the firewall is on | With `deploy_firewall` off, a compromised container could send data anywhere | The firewall on at all times | [#12](https://github.com/frodriguez-sec/azure-lab/issues/12) |
+| Ten Microsoft names are refused by the firewall | Microsoft's published list did not include them. Nothing visible failed in one hour. A longer session may show an effect | Find what each name is for, then allow it or keep refusing it for a stated reason | [#13](https://github.com/frodriguez-sec/azure-lab/issues/13) |
+| The firewall can refuse to be deleted | On 12 December the first destroy stopped at the firewall with "AnotherOperationInProgress". A second destroy removed it. The firewall is the part that costs the most to leave on | Retry on that error, and check after every teardown that the resource group is gone | [#14](https://github.com/frodriguez-sec/azure-lab/issues/14) |
+| The image must be built before the registry is closed | `az acr build` sends the code over the registry's public path | Build inside the network, from a pipeline runner there or a registry agent pool | [#26](https://github.com/frodriguez-sec/azure-lab/issues/26) |
+| Refusal of plain HTTP is set but not tested | `allow_insecure_connections = false` is in `apps.tf`. No plain-HTTP request has been sent to see the result | One such request in each session | [#27](https://github.com/frodriguez-sec/azure-lab/issues/27) |
+| The apps subnet has no network security group | Only the service's own address rule guards the door | Platform rules for Container Apps, then deny the rest | [#17](https://github.com/frodriguez-sec/azure-lab/issues/17) |
+| The Redis image comes from Docker Hub by tag | The image behind a tag can change, and the firewall's allow-list has to include Docker Hub | Copy it into the registry and pin it by digest | [#22](https://github.com/frodriguez-sec/azure-lab/issues/22) |
+| The door trusts an address | Anything behind that address is trusted | Each sender proves who it is. See the planned device identity design | [#18](https://github.com/frodriguez-sec/azure-lab/issues/18) |
+| The setup identity stays database administrator | A standing privilege that is used once | Remove it after setup, or give the role to a group that is empty by default | [#19](https://github.com/frodriguez-sec/azure-lab/issues/19) |
+| The setup identity owns the tables | The administrator cannot be removed while the server exists, and destroy needs a manual step | The setup job creates the tables as a group role | [#10](https://github.com/frodriguez-sec/azure-lab/issues/10) |
+| No database audit log is collected | No record of who did what in the database | PostgreSQL audit logging sent to the log workspace | [#16](https://github.com/frodriguez-sec/azure-lab/issues/16) |
+| State is a file on one computer | It holds identifiers in plain text, and a lost disk loses it. Two state backups were searched on 12 December and held no key, password or token. A complete state was not searched | Encrypted, locked state in Azure storage | [#20](https://github.com/frodriguez-sec/azure-lab/issues/20) |
+| One region, no standby, default backups | An outage or a mistake means rebuilding | Zone-redundant database, tested restores | [#25](https://github.com/frodriguez-sec/azure-lab/issues/25) |
+| The registry's public path is closed only while `registry_private` is on | With it off, sign-in is by Entra identity only, but the network path is open | The private endpoint on at all times | [#26](https://github.com/frodriguez-sec/azure-lab/issues/26) |
+| The connection to the queue is not encrypted | The ingest service and the worker talk to Redis in plain text inside the environment | Encryption between the apps, switched on in the environment | [#15](https://github.com/frodriguez-sec/azure-lab/issues/15) |
+| Changes are applied from a personal sign-in | One person's account, with standing rights, makes every change | A pipeline identity makes the changes, and each change is reviewed first | [#21](https://github.com/frodriguez-sec/azure-lab/issues/21) |
+| No tags, and no policy that refuses a public database | Nothing stops a public database being made by hand | Tags from one place, and an Azure Policy that denies it | [#23](https://github.com/frodriguez-sec/azure-lab/issues/23) |
+| The database firewall's deny rule has not been seen to refuse | The allow rule is proven each session. The deny rule has only been read | A connection attempt from another subnet, recorded | [#24](https://github.com/frodriguez-sec/azure-lab/issues/24) |
+| The setup job does not notice an identity that was made again | The database role stays tied to the old identity, and sign-in fails | The job compares the two and stops with a clear message | [#28](https://github.com/frodriguez-sec/azure-lab/issues/28) |
 
 ## To apply it
 
