@@ -277,10 +277,10 @@ def data_flow():
 
 
 def network():
-    s = Sheet(1400, 1050)
-    s.boundary(310, 50, 800, 490, "VIRTUAL NETWORK 10.40.0.0/16")
-    s.subnet(340, 95, 500, 420, "SUBNET snet-apps 10.40.0.0/24", "Container Apps environment")
-    s.subnet(870, 95, 215, 420, "SUBNET snet-database", "10.40.1.0/28")
+    s = Sheet(1400, 1080)
+    s.boundary(310, 50, 800, 490, "VIRTUAL NETWORK 10.40.0.0/24")
+    s.subnet(340, 95, 500, 420, "SUBNET snet-apps 10.40.0.0/26", "Container Apps environment")
+    s.subnet(870, 95, 215, 420, "SUBNET snet-database", "10.40.0.64/28")
     s.outside(40, 160, 200, 95, ["Internet", "Receivers and", "viewers."])
     s.outside(40, 360, 200, 95, ["Container registry", "Azure service. Keeps", "the container images."])
     s.box(370, 160, 185, 95, "Ingest service", ["Public address"], ["HTTPS/443"])
@@ -297,13 +297,14 @@ def network():
         ["1", "Internet", "Ingest service", "HTTPS/443", "The only public address. Container Apps examines the access token."],
         ["2", "Ingest service", "Queue", "TCP/6379", "Redis protocol. Internal to the environment."],
         ["3", "Worker", "Queue", "TCP/6379", "Redis protocol. Internal to the environment."],
-        ["4", "Worker", "Database", "TCP/5432", "PostgreSQL with TLS. Sign-in with an Entra ID identity. No password."],
-        ["5", "Ingest service", "Database", "TCP/5432", "PostgreSQL with TLS. Sign-in with an Entra ID identity. No password."],
-        ["6", "Container Apps environment", "Container registry", "HTTPS/443", "Gets the container images. Sign-in with a managed identity."],
+        ["4", "Worker", "Database", "TCP/5432", "PostgreSQL with TLS. The worker identity signs in. No password. It can write."],
+        ["5", "Ingest service", "Database", "TCP/5432", "PostgreSQL with TLS. The ingest identity signs in. No password. It can read."],
+        ["6", "Container Apps environment", "Container registry", "HTTPS/443", "Gets the container images. Each part signs in with its own identity."],
         ["", "Internet", "Queue, worker, database", "None", "No connection is possible. These parts have no public address."],
+        ["", "Other subnets", "Database", "None", "The firewall of the database subnet permits TCP/5432 from snet-apps only."],
     ])
-    s.key(40, 846, [("outside", "External to the virtual network"), ("subnet", "Subnet"), ("part", "Part of the system"), ("boundary", "Virtual network"), ("request", "Permitted connection")])
-    s.title_block(960, 880, "Sensors platform: network diagram", "Network diagram")
+    s.key(40, 876, [("outside", "External to the virtual network"), ("subnet", "Subnet"), ("part", "Part of the system"), ("boundary", "Virtual network"), ("request", "Permitted connection")])
+    s.title_block(960, 910, "Sensors platform: network diagram", "Network diagram", revision="B", status="PARTLY MADE. SEE PAGE.")
     s.save("network-diagram.svg", "Network diagram of the sensors platform")
 
 

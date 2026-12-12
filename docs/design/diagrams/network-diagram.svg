@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1050" width="1400" height="1050" font-family="Arial, Helvetica, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1080" width="1400" height="1080" font-family="Arial, Helvetica, sans-serif" role="img">
 <title>Network diagram of the sensors platform</title>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <rect x="310" y="50" width="800" height="490" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="8 5"/>
-<text x="324" y="72" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">VIRTUAL NETWORK 10.40.0.0/16</text>
+<text x="324" y="72" font-size="12.5" font-weight="700" fill="#b03a2e" text-anchor="start">VIRTUAL NETWORK 10.40.0.0/24</text>
 <rect x="340" y="95" width="500" height="420" fill="#f4f7fa" stroke="#1f4e79" stroke-width="1"/>
-<text x="352" y="115" font-size="12.5" font-weight="700" fill="#1f4e79" text-anchor="start">SUBNET snet-apps 10.40.0.0/24</text>
+<text x="352" y="115" font-size="12.5" font-weight="700" fill="#1f4e79" text-anchor="start">SUBNET snet-apps 10.40.0.0/26</text>
 <text x="352" y="132" font-size="12" fill="#52606d" text-anchor="start">Container Apps environment</text>
 <rect x="870" y="95" width="215" height="420" fill="#f4f7fa" stroke="#1f4e79" stroke-width="1"/>
 <text x="882" y="115" font-size="12.5" font-weight="700" fill="#1f4e79" text-anchor="start">SUBNET snet-database</text>
-<text x="882" y="132" font-size="12" fill="#52606d" text-anchor="start">10.40.1.0/28</text>
+<text x="882" y="132" font-size="12" fill="#52606d" text-anchor="start">10.40.0.64/28</text>
 <rect x="40" y="160" width="200" height="95" rx="3" fill="#eef0f2" stroke="#7b8794" stroke-width="1.5"/>
 <text x="140.0" y="188" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Internet</text>
 <text x="140.0" y="208" font-size="12.5" fill="#1f2933" text-anchor="middle">Receivers and</text>
@@ -53,12 +53,12 @@
 <path d="M340,407 L240,407" fill="none" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
 <circle cx="290" cy="407" r="12" fill="#1f2933"/>
 <text x="290" y="411.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
-<rect x="40" y="580" width="1320" height="224" fill="#ffffff" stroke="#1f2933" stroke-width="1.2"/>
+<rect x="40" y="580" width="1320" height="252" fill="#ffffff" stroke="#1f2933" stroke-width="1.2"/>
 <rect x="40" y="580" width="1320" height="28" fill="#eef0f2" stroke="#1f2933" stroke-width="1.2"/>
-<line x1="96" y1="580" x2="96" y2="804" stroke="#9aa5b1" stroke-width="0.8"/>
-<line x1="356" y1="580" x2="356" y2="804" stroke="#9aa5b1" stroke-width="0.8"/>
-<line x1="576" y1="580" x2="576" y2="804" stroke="#9aa5b1" stroke-width="0.8"/>
-<line x1="726" y1="580" x2="726" y2="804" stroke="#9aa5b1" stroke-width="0.8"/>
+<line x1="96" y1="580" x2="96" y2="832" stroke="#9aa5b1" stroke-width="0.8"/>
+<line x1="356" y1="580" x2="356" y2="832" stroke="#9aa5b1" stroke-width="0.8"/>
+<line x1="576" y1="580" x2="576" y2="832" stroke="#9aa5b1" stroke-width="0.8"/>
+<line x1="726" y1="580" x2="726" y2="832" stroke="#9aa5b1" stroke-width="0.8"/>
 <text x="52" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">NO.</text>
 <text x="108" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">FROM</text>
 <text x="368" y="599" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">TO</text>
@@ -87,49 +87,55 @@
 <text x="108" y="711" font-size="13" fill="#1f2933" text-anchor="start">Worker</text>
 <text x="368" y="711" font-size="13" fill="#1f2933" text-anchor="start">Database</text>
 <text x="588" y="711" font-size="13" fill="#1f2933" text-anchor="start">TCP/5432</text>
-<text x="738" y="711" font-size="13" fill="#1f2933" text-anchor="start">PostgreSQL with TLS. Sign-in with an Entra ID identity. No password.</text>
+<text x="738" y="711" font-size="13" fill="#1f2933" text-anchor="start">PostgreSQL with TLS. The worker identity signs in. No password. It can write.</text>
 <line x1="40" y1="720" x2="1360" y2="720" stroke="#9aa5b1" stroke-width="0.8"/>
 <text x="52" y="739" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">5</text>
 <text x="108" y="739" font-size="13" fill="#1f2933" text-anchor="start">Ingest service</text>
 <text x="368" y="739" font-size="13" fill="#1f2933" text-anchor="start">Database</text>
 <text x="588" y="739" font-size="13" fill="#1f2933" text-anchor="start">TCP/5432</text>
-<text x="738" y="739" font-size="13" fill="#1f2933" text-anchor="start">PostgreSQL with TLS. Sign-in with an Entra ID identity. No password.</text>
+<text x="738" y="739" font-size="13" fill="#1f2933" text-anchor="start">PostgreSQL with TLS. The ingest identity signs in. No password. It can read.</text>
 <line x1="40" y1="748" x2="1360" y2="748" stroke="#9aa5b1" stroke-width="0.8"/>
 <text x="52" y="767" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start">6</text>
 <text x="108" y="767" font-size="13" fill="#1f2933" text-anchor="start">Container Apps environment</text>
 <text x="368" y="767" font-size="13" fill="#1f2933" text-anchor="start">Container registry</text>
 <text x="588" y="767" font-size="13" fill="#1f2933" text-anchor="start">HTTPS/443</text>
-<text x="738" y="767" font-size="13" fill="#1f2933" text-anchor="start">Gets the container images. Sign-in with a managed identity.</text>
+<text x="738" y="767" font-size="13" fill="#1f2933" text-anchor="start">Gets the container images. Each part signs in with its own identity.</text>
 <line x1="40" y1="776" x2="1360" y2="776" stroke="#9aa5b1" stroke-width="0.8"/>
 <text x="52" y="795" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start"></text>
 <text x="108" y="795" font-size="13" fill="#1f2933" text-anchor="start">Internet</text>
 <text x="368" y="795" font-size="13" fill="#1f2933" text-anchor="start">Queue, worker, database</text>
 <text x="588" y="795" font-size="13" fill="#1f2933" text-anchor="start">None</text>
 <text x="738" y="795" font-size="13" fill="#1f2933" text-anchor="start">No connection is possible. These parts have no public address.</text>
-<text x="40" y="850" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">KEY</text>
-<rect x="88" y="837" width="26" height="16" fill="#eef0f2" stroke="#7b8794"/>
-<text x="122" y="850" font-size="12.5" fill="#1f2933" text-anchor="start">External to the virtual network</text>
-<rect x="365.9" y="837" width="26" height="16" fill="#f4f7fa" stroke="#1f4e79" stroke-width="1"/>
-<text x="399.9" y="850" font-size="12.5" fill="#1f2933" text-anchor="start">Subnet</text>
-<rect x="471.29999999999995" y="837" width="26" height="16" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
-<text x="505.29999999999995" y="850" font-size="12.5" fill="#1f2933" text-anchor="start">Part of the system</text>
-<line x1="659.5" y1="845" x2="685.5" y2="845" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="693.5" y="850" font-size="12.5" fill="#1f2933" text-anchor="start">Virtual network</text>
-<path d="M827.0,845 L853.0,845" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="861.0" y="850" font-size="12.5" fill="#1f2933" text-anchor="start">Permitted connection</text>
-<rect x="960" y="880" width="400" height="136" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
-<text x="972" y="904" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Sensors platform: network diagram</text>
-<line x1="960" y1="916" x2="1360" y2="916" stroke="#1f2933" stroke-width="1"/>
-<rect x="960" y="916" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
-<text x="970" y="932" font-size="10" fill="#52606d" text-anchor="start">STATUS</text>
-<text x="970" y="953" font-size="14" font-weight="700" fill="#b03a2e" text-anchor="start">PLANNED. NOT MADE.</text>
-<rect x="1160" y="916" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
-<text x="1170" y="932" font-size="10" fill="#52606d" text-anchor="start">NOTATION</text>
-<text x="1170" y="953" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Network diagram</text>
-<rect x="960" y="966" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
-<text x="970" y="982" font-size="10" fill="#52606d" text-anchor="start">DATE</text>
-<text x="970" y="1003" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">2026-12-09</text>
-<rect x="1160" y="966" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
-<text x="1170" y="982" font-size="10" fill="#52606d" text-anchor="start">REVISION</text>
-<text x="1170" y="1003" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">A</text>
+<line x1="40" y1="804" x2="1360" y2="804" stroke="#9aa5b1" stroke-width="0.8"/>
+<text x="52" y="823" font-size="13" font-weight="700" fill="#1f2933" text-anchor="start"></text>
+<text x="108" y="823" font-size="13" fill="#1f2933" text-anchor="start">Other subnets</text>
+<text x="368" y="823" font-size="13" fill="#1f2933" text-anchor="start">Database</text>
+<text x="588" y="823" font-size="13" fill="#1f2933" text-anchor="start">None</text>
+<text x="738" y="823" font-size="13" fill="#1f2933" text-anchor="start">The firewall of the database subnet permits TCP/5432 from snet-apps only.</text>
+<text x="40" y="880" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">KEY</text>
+<rect x="88" y="867" width="26" height="16" fill="#eef0f2" stroke="#7b8794"/>
+<text x="122" y="880" font-size="12.5" fill="#1f2933" text-anchor="start">External to the virtual network</text>
+<rect x="365.9" y="867" width="26" height="16" fill="#f4f7fa" stroke="#1f4e79" stroke-width="1"/>
+<text x="399.9" y="880" font-size="12.5" fill="#1f2933" text-anchor="start">Subnet</text>
+<rect x="471.29999999999995" y="867" width="26" height="16" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+<text x="505.29999999999995" y="880" font-size="12.5" fill="#1f2933" text-anchor="start">Part of the system</text>
+<line x1="659.5" y1="875" x2="685.5" y2="875" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="693.5" y="880" font-size="12.5" fill="#1f2933" text-anchor="start">Virtual network</text>
+<path d="M827.0,875 L853.0,875" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="861.0" y="880" font-size="12.5" fill="#1f2933" text-anchor="start">Permitted connection</text>
+<rect x="960" y="910" width="400" height="136" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="972" y="934" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Sensors platform: network diagram</text>
+<line x1="960" y1="946" x2="1360" y2="946" stroke="#1f2933" stroke-width="1"/>
+<rect x="960" y="946" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="962" font-size="10" fill="#52606d" text-anchor="start">STATUS</text>
+<text x="970" y="983" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">PARTLY MADE. SEE PAGE.</text>
+<rect x="1160" y="946" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="962" font-size="10" fill="#52606d" text-anchor="start">NOTATION</text>
+<text x="1170" y="983" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Network diagram</text>
+<rect x="960" y="996" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="970" y="1012" font-size="10" fill="#52606d" text-anchor="start">DATE</text>
+<text x="970" y="1033" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">2026-12-09</text>
+<rect x="1160" y="996" width="200" height="50" fill="none" stroke="#1f2933" stroke-width="1"/>
+<text x="1170" y="1012" font-size="10" fill="#52606d" text-anchor="start">REVISION</text>
+<text x="1170" y="1033" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">B</text>
 </svg>

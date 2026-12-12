@@ -1,7 +1,9 @@
 # Planned: `sensors/` in Azure
 
-**Status: planned. Not made.** At this time, `sensors/` operates on one computer. This
-page shows the parts of the system in Azure and the connections between them.
+**Status: partly made.** `sensors/` operated in Azure on 11 December 2026. The results
+are in [`platform/`](../../platform/README.md). The token check at the public address is
+not made. This page shows the parts of the system in Azure and the connections between
+them.
 
 ![Container diagram of the sensors platform](diagrams/container-diagram.svg)
 

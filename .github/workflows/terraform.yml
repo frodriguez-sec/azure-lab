@@ -3,16 +3,19 @@ name: terraform
 # Checks every change without touching Azure or Datadog. No credentials are used:
 # formatting and validation need only the code and the provider schemas.
 
-# Runs only when its own folder or this file changes.
+# Runs only when one of its folders or this file changes. Each folder is checked
+# as a separate job.
 on:
   push:
     branches: [main]
     paths:
       - "monitoring/**"
+      - "platform/**"
       - ".github/workflows/terraform.yml"
   pull_request:
     paths:
       - "monitoring/**"
+      - "platform/**"
       - ".github/workflows/terraform.yml"
 
 # Each action is pinned to one commit. A version tag can be moved; a commit cannot.
@@ -24,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        folder: [monitoring]
+        folder: [monitoring, platform]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

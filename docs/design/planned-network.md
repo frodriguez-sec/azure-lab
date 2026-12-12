@@ -1,7 +1,9 @@
 # Planned: network
 
-**Status: planned. Not made.** This page shows the virtual network, the subnets, and
-the permitted connections.
+**Status: partly made.** The network, the subnets, the identities and the connections
+were made and tested in Azure on 11 December 2026. The results are in
+[`platform/`](../../platform/README.md). The token check at the public address is not
+made. This page shows the virtual network, the subnets, and the permitted connections.
 
 ![Network diagram of the sensors platform](diagrams/network-diagram.svg)
 
@@ -19,7 +21,15 @@ the protocol and the port of each connection.
   Before the token check is in operation, the ingest service accepts connections from
   one source address only.
 - **No passwords.** The ingest service and the worker sign in to the database with
-  Entra ID identities.
+  Entra ID identities. Each has its own identity. The ingest identity can read. The
+  worker identity can write.
+- **Small address ranges.** Each subnet is as large as its service needs, with space
+  for growth. A small range is less likely to overlap with a second network.
+- **A firewall on the database subnet.** It permits TCP/5432 from the apps subnet only.
+
+The reasons are in decision records
+[6](../decisions/0006-address-ranges-sized-to-need.md) and
+[7](../decisions/0007-three-identities-and-a-setup-job.md).
 
 ## What the diagram does not contain
 

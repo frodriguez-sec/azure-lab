@@ -13,7 +13,8 @@ employer or client, and it contains no employer or client material.
 |---|---|
 | What happens when a part stops under load | [The measured run](sensors/README.md#measured-the-worker-stopped-under-load) |
 | Why each choice was made, and how it is checked | [Decisions](docs/decisions/) |
-| The Azure design, drawn before it is built | [Design](docs/design/planned-azure-deployment.md) |
+| The service in Azure: Terraform, recorded results and known limits | [`platform/`](platform/) |
+| The Azure design, drawn before it was built | [Design](docs/design/planned-azure-deployment.md) |
 | How security requirements map to evidence | [NIST SP 800-171 sample](docs/compliance/800-171-map.md) |
 
 ## What exists today
@@ -43,7 +44,8 @@ its 99th-percentile response time under 10 ms.
 | Python ingest service with a queue, a worker and a database | Tested on one machine and on every push | [`sensors/`](sensors/) |
 | Simulator that sends invented reports and sends refused ones again | Tested | [`sensors/simulator/`](sensors/simulator/) |
 | Lint, format and tests on every push | Running | [`.github/workflows/`](.github/workflows/) |
-| The service in Azure on a private network | Planned | [Design](docs/design/planned-azure-deployment.md), [Network](docs/design/planned-network.md) |
+| The service in Azure on a private network, with one identity for each part and no passwords | Applied and tested in my tenant, then removed. Made again for each session | [`platform/`](platform/), [Network](docs/design/planned-network.md) |
+| A token check at the public address | Planned. Today the address accepts one source range | [Design](docs/design/planned-azure-deployment.md) |
 | An identity for each receiver, with its key in a security chip | Planned | [Receiver identity](docs/design/planned-device-identity.md) |
 | Checks on each Terraform plan, tied to 800-171 requirements | Planned | [800-171 sample](docs/compliance/800-171-map.md) |
 | Real receivers in place of the simulator | Planned | |

@@ -1,0 +1,8 @@
+tenant_id           = "00000000-0000-0000-0000-000000000000"
+subscription_id     = "00000000-0000-0000-0000-000000000000"
+location            = "westus2"
+unique_suffix       = "abc123"
+allowed_source_cidr = "203.0.113.7/32"
+deploy_setup_job    = false
+deploy_apps         = false
+alert_email         = "you@example.com"
