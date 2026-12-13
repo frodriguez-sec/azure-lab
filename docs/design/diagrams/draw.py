@@ -89,12 +89,12 @@ class Sheet:
             for j, (cx, t) in enumerate(zip(edges, row)):
                 self.text(cx + 12, yy + 19, t, 13, j == 0)
 
-    def title_block(self, x, y, title, notation, revision="A", status="PLANNED. NOT MADE."):
+    def title_block(self, x, y, title, notation, revision="A", status="PLANNED. NOT MADE.", date=DATE):
         w = 400
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="136" fill="#ffffff" stroke="{INK}" stroke-width="1.4"/>')
         self.text(x + 12, y + 24, title, 15, True)
         self.add(f'<line x1="{x}" y1="{y+36}" x2="{x+w}" y2="{y+36}" stroke="{INK}" stroke-width="1"/>')
-        cells = [("STATUS", status), ("NOTATION", notation), ("DATE", DATE), ("REVISION", revision)]
+        cells = [("STATUS", status), ("NOTATION", notation), ("DATE", date), ("REVISION", revision)]
         for i, (k, v) in enumerate(cells):
             cx, cy = x + (i % 2) * 200, y + 36 + (i // 2) * 50
             self.add(f'<rect x="{cx}" y="{cy}" width="200" height="50" fill="none" stroke="{INK}" stroke-width="1"/>')
@@ -277,34 +277,49 @@ def data_flow():
 
 
 def network():
-    s = Sheet(1400, 1080)
-    s.boundary(310, 50, 800, 490, "VIRTUAL NETWORK 10.40.0.0/24")
-    s.subnet(340, 95, 500, 420, "SUBNET snet-apps 10.40.0.0/26", "Container Apps environment")
-    s.subnet(870, 95, 215, 420, "SUBNET snet-database", "10.40.0.64/28")
+    """The lab with deploy_firewall and registry_private both on."""
+    s = Sheet(1400, 1582)
+    s.boundary(310, 50, 975, 720, "VIRTUAL NETWORK 10.40.0.0/24")
+    s.subnet(340, 95, 600, 420, "SUBNET snet-apps 10.40.0.0/26", "Container Apps environment")
+    s.subnet(970, 95, 290, 420, "SUBNET snet-database", "10.40.0.64/28")
+    s.subnet(340, 575, 275, 170, "SUBNET snet-endpoints", "10.40.0.80/28")
+    s.subnet(635, 575, 310, 170, "SUBNET AzureFirewallSubnet", "10.40.0.128/26")
+    s.subnet(965, 575, 295, 170, "SUBNET AzureFirewallManagementSubnet", "10.40.0.192/26")
+    s.lines(1112, 660, ["Azure manages the firewall here.", "The Basic tier needs it.", "No traffic of the lab."], 12.5, 17, MID)
     s.outside(40, 160, 200, 95, ["Internet", "Receivers and", "viewers."])
-    s.outside(40, 360, 200, 95, ["Container registry", "Azure service. Keeps", "the container images."])
+    s.outside(425, 830, 200, 95, ["Container registry", "Azure service. Keeps", "the container images."])
+    s.outside(760, 830, 200, 95, ["Internet", "Names on the", "allow-list only."])
     s.box(370, 160, 185, 95, "Ingest service", ["Public address"], ["HTTPS/443"])
-    s.box(640, 160, 175, 95, "Queue", ["No public address"], ["Redis, TCP/6379"])
-    s.box(640, 330, 175, 95, "Worker", ["No public address"], ["Accepts no connections"])
-    s.cylinder(890, 230, 175, 200, "Database", ["No public address"], ["PostgreSQL", "TCP/5432"])
+    s.box(700, 160, 175, 95, "Queue", ["No public address"], ["Redis, TCP/6379"])
+    s.box(700, 330, 175, 95, "Worker", ["No public address"], ["Accepts no connections"])
+    s.cylinder(1028, 230, 175, 200, "Database", ["No public address"], ["PostgreSQL", "TCP/5432"])
+    s.box(450, 625, 150, 95, "Private endpoint", ["No public address"], ["HTTPS/443"])
+    s.box(785, 625, 150, 95, "Firewall", ["Azure Firewall Basic"], ["Allows by name"])
     s.line([(240, 207), (370, 207)], 1, (280, 207))
-    s.line([(555, 207), (640, 207)], 2, (597, 207))
-    s.line([(727, 330), (727, 255)], 3, (727, 293))
-    s.line([(815, 377), (890, 377)], 4, (850, 377))
-    s.line([(462, 255), (462, 470), (977, 470), (977, 432)], 5, (590, 470))
-    s.line([(340, 407), (240, 407)], 6, (290, 407))
-    s.table(40, 580, [56, 260, 220, 150, 634], ["NO.", "FROM", "TO", "PROTOCOL/PORT", "NOTES"], [
+    s.line([(555, 207), (700, 207)], 2, (627, 207))
+    s.line([(787, 330), (787, 255)], 3, (787, 293))
+    s.line([(875, 377), (1028, 377)], 4, (955, 377))
+    s.line([(462, 255), (462, 470), (1115, 470), (1115, 432)], 5, (590, 470))
+    s.line([(525, 515), (525, 625)], 6, (525, 545))
+    s.line([(525, 720), (525, 830)], 7, (525, 800))
+    s.line([(860, 515), (860, 625)], 8, (860, 545))
+    s.line([(860, 720), (860, 830)], 9, (860, 800))
+    s.table(40, 970, [56, 260, 220, 150, 634], ["NO.", "FROM", "TO", "PROTOCOL/PORT", "NOTES"], [
         ["1", "Internet", "Ingest service", "HTTPS/443", "The only public address. Container Apps examines the access token."],
         ["2", "Ingest service", "Queue", "TCP/6379", "Redis protocol. Internal to the environment."],
         ["3", "Worker", "Queue", "TCP/6379", "Redis protocol. Internal to the environment."],
         ["4", "Worker", "Database", "TCP/5432", "PostgreSQL with TLS. The worker identity signs in. No password. It can write."],
         ["5", "Ingest service", "Database", "TCP/5432", "PostgreSQL with TLS. The ingest identity signs in. No password. It can read."],
-        ["6", "Container Apps environment", "Container registry", "HTTPS/443", "Gets the container images. Each part signs in with its own identity."],
+        ["6", "Container Apps environment", "Private endpoint", "HTTPS/443", "Gets the container images. Each part signs in with its own identity."],
+        ["7", "Private endpoint", "Container registry", "HTTPS/443", "Azure Private Link. The public path of the registry is closed."],
+        ["8", "Container Apps environment", "Firewall", "All", "A route on snet-apps sends all traffic that leaves the network to the firewall."],
+        ["9", "Firewall", "Internet", "HTTPS/443", "Names on the allow-list only. The firewall refuses and records all others."],
         ["", "Internet", "Queue, worker, database", "None", "No connection is possible. These parts have no public address."],
-        ["", "Other subnets", "Database", "None", "The firewall of the database subnet permits TCP/5432 from snet-apps only."],
+        ["", "Other subnets", "Database", "None", "The database subnet rules permit TCP/5432 from snet-apps only. Setting read. Not yet tested."],
+        ["", "Other subnets", "Private endpoint", "None", "The snet-endpoints rules permit TCP/443 from snet-apps only. Setting read. Not yet tested."],
     ])
-    s.key(40, 876, [("outside", "External to the virtual network"), ("subnet", "Subnet"), ("part", "Part of the system"), ("boundary", "Virtual network"), ("request", "Permitted connection")])
-    s.title_block(960, 910, "Sensors platform: network diagram", "Network diagram", revision="B", status="PARTLY MADE. SEE PAGE.")
+    s.key(40, 1378, [("outside", "External to the virtual network"), ("subnet", "Subnet"), ("part", "Part of the system"), ("boundary", "Virtual network"), ("request", "Permitted connection")])
+    s.title_block(960, 1412, "Sensors platform: network diagram", "Network diagram", revision="C", status="PARTLY MADE. SEE PAGE.", date="2026-12-12")
     s.save("network-diagram.svg", "Network diagram of the sensors platform")
 
 
