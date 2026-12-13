@@ -164,6 +164,29 @@ Same session, after the firewall tests, with `registry_private = true`.
 | Restart the worker, which must pull the image again | The platform recorded "Successfully pulled image" at 20:11 UTC. The new worker started and the old one was removed |
 | Send the load again | 3,000 accepted, 3,000 stored, 0 failed, median 46.4 ms |
 
+### Recorded result: plain HTTP is turned away
+
+A second session on 12 December 2026. One request to the ingest service over plain HTTP,
+from the allowed address:
+
+| Request | Result |
+|---|---|
+| `https://…/healthz` | Answered: `{"status":"ok"}` |
+| `http://…/healthz` | Status 301, pointing to the HTTPS address. Not served |
+
+`allow_insecure_connections = false` is set on the ingest app in `apps.tf`.
+
+### Recorded result: teardown with the firewall on
+
+| Session | What happened |
+|---|---|
+| First, 12 December | The destroy stopped at the firewall with "AnotherOperationInProgress". The firewall was still running. A second destroy removed the last 8 resources |
+| Second, 12 December | With the rules ordered before the firewall and a retry on that error, one destroy removed all 34 resources |
+
+One clean teardown is not proof. The output does not show whether the order or the retry
+made the difference. After every session the resource group is checked, and both times it
+was gone.
+
 ## Choices
 
 - **The database and the apps are deployed into the network.** The registry is reached
@@ -212,9 +235,8 @@ production would do. Each has an issue that holds the plan.
 | Redis runs as a plain container with no disk | If it restarts, reports waiting in the queue are lost. The promise "every accepted report is stored" holds when the worker stops, not when Redis does | A managed queue that keeps its data, such as Azure Managed Redis with persistence, Service Bus or Event Hubs | [#11](https://github.com/frodriguez-sec/azure-lab/issues/11) |
 | Outbound traffic is limited only while the firewall is on | With `deploy_firewall` off, a compromised container could send data anywhere | The firewall on at all times | [#12](https://github.com/frodriguez-sec/azure-lab/issues/12) |
 | Ten Microsoft names are refused by the firewall | Microsoft's published list did not include them. Nothing visible failed in one hour. A longer session may show an effect | Find what each name is for, then allow it or keep refusing it for a stated reason | [#13](https://github.com/frodriguez-sec/azure-lab/issues/13) |
-| The firewall can refuse to be deleted | On 12 December the first destroy stopped at the firewall with "AnotherOperationInProgress". A second destroy removed it. The firewall is the part that costs the most to leave on | Retry on that error, and check after every teardown that the resource group is gone | [#14](https://github.com/frodriguez-sec/azure-lab/issues/14) |
+| The firewall can refuse to be deleted | On 12 December the first destroy stopped at the firewall with "AnotherOperationInProgress". The firewall is the part that costs the most to leave on. With an order and a retry added, the next teardown finished in one run. One run is not proof | Three clean teardowns in a row, or a confirmed cause. The resource group is checked after every teardown | [#14](https://github.com/frodriguez-sec/azure-lab/issues/14) |
 | The image must be built before the registry is closed | `az acr build` sends the code over the registry's public path | Build inside the network, from a pipeline runner there or a registry agent pool | [#26](https://github.com/frodriguez-sec/azure-lab/issues/26) |
-| Refusal of plain HTTP is set but not tested | `allow_insecure_connections = false` is in `apps.tf`. No plain-HTTP request has been sent to see the result | One such request in each session | [#27](https://github.com/frodriguez-sec/azure-lab/issues/27) |
 | The apps subnet has no network security group | Only the service's own address rule guards the door | Platform rules for Container Apps, then deny the rest | [#17](https://github.com/frodriguez-sec/azure-lab/issues/17) |
 | The Redis image comes from Docker Hub by tag | The image behind a tag can change, and the firewall's allow-list has to include Docker Hub | Copy it into the registry and pin it by digest | [#22](https://github.com/frodriguez-sec/azure-lab/issues/22) |
 | The door trusts an address | Anything behind that address is trusted | Each sender proves who it is. See the planned device identity design | [#18](https://github.com/frodriguez-sec/azure-lab/issues/18) |

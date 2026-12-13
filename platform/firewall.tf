@@ -186,6 +186,17 @@ module "firewall" {
 
   # The module reports its use to Microsoft unless told not to.
   enable_telemetry = false
+
+  # On 12 December 2026 a destroy stopped here: Azure was still changing
+  # something that touches the firewall, and refused the delete. Two guards.
+  # If Azure gives that answer, ask again.
+  retry = {
+    error_message_regex = ["AnotherOperationInProgress"]
+  }
+
+  # The rules are made before the firewall and removed after it, so the two
+  # are never changed at the same moment.
+  depends_on = [azurerm_firewall_policy_rule_collection_group.apps]
 }
 
 # The route that sends the apps' outbound traffic to the firewall. Traffic to

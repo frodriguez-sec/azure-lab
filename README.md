@@ -15,6 +15,8 @@ employer or client, and it contains no employer or client material.
 | Why each choice was made, and how it is checked | [Decisions](docs/decisions/) |
 | The service in Azure: Terraform, recorded results and known limits | [`platform/`](platform/) |
 | The Azure design, drawn before it was built | [Design](docs/design/planned-azure-deployment.md) |
+| How the platform is watched: Datadog, defined in Terraform | [`monitoring/`](monitoring/) |
+| What is not done yet, and the plan for each | [Open issues](https://github.com/frodriguez-sec/azure-lab/issues) |
 | How security requirements map to evidence | [NIST SP 800-171 sample](docs/compliance/800-171-map.md) |
 
 ## What exists today
@@ -45,6 +47,7 @@ its 99th-percentile response time under 10 ms.
 | Simulator that sends invented reports and sends refused ones again | Tested | [`sensors/simulator/`](sensors/simulator/) |
 | Lint, format and tests on every push | Running | [`.github/workflows/`](.github/workflows/) |
 | The service in Azure on a private network, with one identity for each part and no passwords | Applied and tested in my tenant, then removed. Made again for each session | [`platform/`](platform/), [Network](docs/design/planned-network.md) |
+| An outbound firewall with an allow-list, and a private endpoint for the registry | Applied and tested in my tenant, then removed. An allowed name was reached and another was refused | [`platform/firewall.tf`](platform/firewall.tf), [results](platform/README.md#recorded-result-the-outbound-firewall) |
 | A token check at the public address | Planned. Today the address accepts one source range | [Design](docs/design/planned-azure-deployment.md) |
 | An identity for each receiver, with its key in a security chip | Planned | [Receiver identity](docs/design/planned-device-identity.md) |
 | Checks on each Terraform plan, tied to 800-171 requirements | Planned | [800-171 sample](docs/compliance/800-171-map.md) |
