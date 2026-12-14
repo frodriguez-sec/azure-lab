@@ -1,0 +1,399 @@
+{
+  "record": "evidence",
+  "requirement": {
+    "id": "3.4.3",
+    "from": "NIST SP 800-171 Revision 2",
+    "text": "Track, review, approve or disapprove, and log changes to organizational systems."
+  },
+  "assessment_procedure": "NIST SP 800-171A, method Examine, object: change control records",
+  "collected_at_utc": "2026-12-14T19:43:04Z",
+  "collected_by": {
+    "script": "evidence/collect_3_4_3.py",
+    "script_sha256": "8d4cfe4353fd27470fc6c74b75279dee7188e9ef5cdbea4cd56e206854927753",
+    "python": "3.14.7"
+  },
+  "scope": {
+    "repository": "frodriguez-sec/azure-lab",
+    "branch": "main",
+    "newest_change": "22369537cdc78ce90dbd6e23ed52999521a8eb81",
+    "oldest_change_date": "2026-12-09T01:13:42Z",
+    "newest_change_date": "2026-12-13T19:02:23Z"
+  },
+  "objectives": [
+    {
+      "objective": "3.4.3[a]",
+      "determine_if": "changes to the system are tracked.",
+      "determination": "satisfied",
+      "basis": "18 of 18 changes on main have an identifier, an author, a date and a description."
+    },
+    {
+      "objective": "3.4.3[b]",
+      "determine_if": "changes to the system are reviewed.",
+      "determination": "other than satisfied",
+      "basis": "0 of 18 changes have a review by a person other than the author. 15 of 18 have an automated check, which is not counted as a review."
+    },
+    {
+      "objective": "3.4.3[c]",
+      "determine_if": "changes to the system are approved or disapproved.",
+      "determination": "other than satisfied",
+      "basis": "4 of 18 changes have an approval by a person other than the author."
+    },
+    {
+      "objective": "3.4.3[d]",
+      "determine_if": "changes to the system are logged.",
+      "determination": "satisfied",
+      "basis": "The commit history holds all 18 changes and GitHub keeps it. 15 changes also have a workflow run record."
+    }
+  ],
+  "counts": {
+    "changes_examined": 18,
+    "with_identifier_author_date_and_description": 18,
+    "reviewed_by_a_second_person": 0,
+    "approved_by_a_second_person": 4,
+    "with_an_automated_check": 15,
+    "with_every_automated_check_passed": 15
+  },
+  "limits": [
+    "The record covers changes made through this repository. It cannot show that nothing was changed in Azure by hand. A Terraform plan shows that, under requirement 3.4.1.",
+    "An automated check on a commit is counted and shown. It is not counted as a review. A review here means a second person.",
+    "One person owns this repository. A pull request that the owner opens and merges has no second person in it.",
+    "This is one requirement. It is a worked example of the method, not an assessment."
+  ],
+  "changes_sha256": "765df5ff2a6da7a70d42b3ff703138c8ef5cfb689801bbc83fc7163897fe82ea",
+  "changes": [
+    {
+      "commit": "22369537cdc78ce90dbd6e23ed52999521a8eb81",
+      "date": "2026-12-13T19:02:23Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Decision records 9 to 14, network diagram revision C, tables owned by a role nothing signs in as",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 49150640326
+        },
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 49150640495
+        }
+      ]
+    },
+    {
+      "commit": "95a09e718ad85ab746b222de6c9ef05c6e90d01e",
+      "date": "2026-12-13T02:40:27Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Plain HTTP test and one-run teardown recorded; firewall ordering and retry. Fixes #27",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 49057565656
+        }
+      ]
+    },
+    {
+      "commit": "5ad12e8e74cc8dd22a4e22d820719137372aa1f6",
+      "date": "2026-12-12T22:54:54Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Link each known limit to its issue",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 49037061799
+        }
+      ]
+    },
+    {
+      "commit": "2b0b94caff704d94a3096ab06a45947ffb9e988d",
+      "date": "2026-12-12T22:04:05Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Outbound firewall and registry private endpoint, with recorded tests",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 49032058038
+        }
+      ]
+    },
+    {
+      "commit": "2b2a5c9b45bcefc405e09471a696a5f6df7c3c75",
+      "date": "2026-12-12T02:30:56Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Azure platform: three identities, tested permissions, recorded results and known limits",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 48919645317
+        },
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48919645355
+        }
+      ]
+    },
+    {
+      "commit": "673d44d299febe441c3aa3513b586d1e29646ce7",
+      "date": "2026-12-11T22:13:57Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Sign in to PostgreSQL by token; least-privilege database roles with tests",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 48887001557
+        }
+      ]
+    },
+    {
+      "commit": "49609ec593e7b83ca92cbdd8c3aa54c0efe679dd",
+      "date": "2026-12-10T08:07:05Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Merge pull request #1 from frodriguez-sec/dependabot/github_actions/actions/setup-python-7.1.0",
+      "pull_request": 1,
+      "reviewed_by": [],
+      "approved_by": [
+        "frodriguez-sec"
+      ],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 48501616765
+        }
+      ]
+    },
+    {
+      "commit": "7e52b3493d424f87f901b50213fceed315ba9043",
+      "date": "2026-12-10T08:06:40Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Merge pull request #2 from frodriguez-sec/dependabot/github_actions/actions/checkout-7.0.1",
+      "pull_request": 2,
+      "reviewed_by": [],
+      "approved_by": [
+        "frodriguez-sec"
+      ],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 48501551445
+        },
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48501551462
+        }
+      ]
+    },
+    {
+      "commit": "ce06b37f35fd0aeedcca9fb38cc8613b128713c1",
+      "date": "2026-12-09T22:38:05Z",
+      "author": "dependabot[bot]",
+      "subject": "Bump actions/checkout from 5.1.0 to 7.0.1",
+      "pull_request": 2,
+      "reviewed_by": [],
+      "approved_by": [
+        "frodriguez-sec"
+      ],
+      "automated_checks": []
+    },
+    {
+      "commit": "1be6e0fccf640ed7ef537d14af2076afc95e4aa8",
+      "date": "2026-12-09T22:38:00Z",
+      "author": "dependabot[bot]",
+      "subject": "Bump actions/setup-python from 6.3.0 to 7.1.0",
+      "pull_request": 1,
+      "reviewed_by": [],
+      "approved_by": [
+        "frodriguez-sec"
+      ],
+      "automated_checks": []
+    },
+    {
+      "commit": "87eef2b09f64b417b64b736a75ed6660fd8fe57d",
+      "date": "2026-12-09T22:37:17Z",
+      "author": "Francisco Rodriguez",
+      "subject": "New front page, 800-171 sample, pinned actions and locked Python packages",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 48422172084
+        },
+        {
+          "workflow": "github_actions in /. - Update #1774810894",
+          "conclusion": "success",
+          "run": 48422185799
+        },
+        {
+          "workflow": "pip in /sensors - Update #1774810902",
+          "conclusion": "success",
+          "run": 48422185784
+        },
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48422171844
+        }
+      ]
+    },
+    {
+      "commit": "886caa1d1eaa26a2225b80730e343b1b278b9792",
+      "date": "2026-12-09T19:07:12Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Simulator resends refused batches; workflows run only for their own folder",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 48382054994
+        },
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48382055019
+        }
+      ]
+    },
+    {
+      "commit": "15d09a7b7c86624f1e0e0f705596bbb3c68ad020",
+      "date": "2026-12-09T18:53:23Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Record the worker-stopped run and stop the worker cleanly",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 48379282139
+        },
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48379282176
+        }
+      ]
+    },
+    {
+      "commit": "3370df6bc03026f89e9aa63b4f5d83a99bfe0173",
+      "date": "2026-12-09T17:57:44Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Add sensors ingest service, design pages and Python workflow",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "Sensors: lint and test",
+          "conclusion": "success",
+          "run": 48368018465
+        },
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48368018323
+        }
+      ]
+    },
+    {
+      "commit": "abdaa99620c905add0e4fedf5718d0d68762637a",
+      "date": "2026-12-09T04:03:45Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Alert when logs stop arriving in Sentinel through the Cribl pipeline",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48225578804
+        }
+      ]
+    },
+    {
+      "commit": "5bdb7a0c6a5d3f4fd925a664dba761c620476916",
+      "date": "2026-12-09T03:40:08Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Update workflow actions to current major versions",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48222620701
+        }
+      ]
+    },
+    {
+      "commit": "b71cbd3c2ab29d7b0e70f175c7e00e220657d27f",
+      "date": "2026-12-09T03:09:05Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Add decision records, a diagram, and a workflow that checks every change",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": [
+        {
+          "workflow": "terraform",
+          "conclusion": "success",
+          "run": 48218684539
+        }
+      ]
+    },
+    {
+      "commit": "ddd66ba4ca99c3ec651987a26852d1724c0eee19",
+      "date": "2026-12-09T01:13:42Z",
+      "author": "Francisco Rodriguez",
+      "subject": "Connect Datadog to the Azure subscription with Terraform, read-only, no stored secret",
+      "pull_request": null,
+      "reviewed_by": [],
+      "approved_by": [],
+      "automated_checks": []
+    }
+  ],
+  "read_from": [
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/commits?sha=main&per_page=100",
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/actions/runs?branch=main&per_page=100",
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/pulls?state=closed&base=main&per_page=100",
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/pulls/2",
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/pulls/2/reviews?per_page=100",
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/pulls/2/commits?per_page=100",
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/pulls/1",
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/pulls/1/reviews?per_page=100",
+    "https://api.github.com/repos/frodriguez-sec/azure-lab/pulls/1/commits?per_page=100"
+  ]
+}

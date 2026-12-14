@@ -18,6 +18,7 @@ employer or client, and it contains no employer or client material.
 | How the platform is watched: Datadog, defined in Terraform | [`monitoring/`](monitoring/) |
 | What is not done yet, and the plan for each | [Open issues](https://github.com/frodriguez-sec/azure-lab/issues) |
 | How security requirements map to evidence | [NIST SP 800-171 sample](docs/compliance/800-171-map.md) |
+| One requirement checked by a script, with a dated record kept | [`evidence/`](evidence/) |
 
 ## What exists today
 
