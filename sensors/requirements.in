@@ -1,6 +1,6 @@
 # The packages the service needs, as ranges. requirements.txt holds the exact versions.
 asyncpg>=0.32.0
-fastapi>=0.166.0
+fastapi>=0.168.0
 httpx>=0.29.0
 pytest>=9.2.0
 redis>=7.4.1
