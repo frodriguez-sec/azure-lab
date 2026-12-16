@@ -4,7 +4,7 @@ fastapi>=0.166.0
 httpx>=0.29.0
 pytest>=9.2.0
 redis>=7.4.1
-ruff>=0.17.6
+ruff>=0.17.7
 uvicorn>=0.56.0
 # Sign-in to PostgreSQL in Azure with a managed identity (app/entra.py).
 azure-identity>=1.19
