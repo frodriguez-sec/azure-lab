@@ -2,6 +2,15 @@ terraform {
   # 1.11 is what Microsoft's firewall module needs.
   required_version = ">= 1.11.0"
 
+  # State and runs are held by HCP Terraform (decision 15). The organisation
+  # name comes from the environment (TF_CLOUD_ORGANIZATION), so it is not
+  # written in this repository.
+  cloud {
+    workspaces {
+      name = "azure-lab-platform"
+    }
+  }
+
   required_providers {
     azurerm = {
       source = "hashicorp/azurerm"

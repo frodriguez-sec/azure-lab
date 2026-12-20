@@ -2,6 +2,8 @@
 
 **Decided:** 2026-12-08
 
+**Superseded by:** 15, on 2026-12-20
+
 ## Context
 
 Terraform records what it created in a state file. Teams keep it in shared storage with
